@@ -72,12 +72,6 @@ export default function DashboardSiswaPage() {
             >
               Lembar Tugas
             </Link>
-            <Link
-              href="https://wokwi.com/projects/new/arduino-uno"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-              Latihan Simulasi Rangkaian
-            </Link>
             {!isGuru && (
             <Link
               href="/siswa/pengaturan"

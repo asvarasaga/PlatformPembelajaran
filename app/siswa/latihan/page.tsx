@@ -350,14 +350,6 @@ const resetTimer = () => {
                     className="bg-warna1 text-background px-4 py-2 rounded hover:bg-warna2"
                   >
                     Copy Kode
-                  </Button>
-                  <Button
-                    onClick={() =>
-                      window.open(currentLatihan.link || "https://wokwi.com", "_blank")
-                    }
-                    className="bg-warna1 text-background px-4 py-2 rounded hover:bg-warna2"
-                  >
-                    Jalankan Simulasi
                   </Button></div>
               )}
               </div>

@@ -23,7 +23,6 @@ export default function AdminLatihanPage() {
   const [desc, setDesc] = useState("")
   const [difficulty, setDifficulty] = useState("")
   const [code, setCode] = useState("")
-  const [link, setLink] = useState("")
   const [editId, setEditId] = useState<string | null>(null)
 
   // Load any cached data from localStorage first so read-only page can access it
@@ -70,7 +69,6 @@ export default function AdminLatihanPage() {
     setDesc("")
     setDifficulty("")
     setCode("")
-    setLink("")
     setEditId(null)
   }
 
@@ -85,7 +83,7 @@ export default function AdminLatihanPage() {
       if (editId !== null) {
         // update latihan di Firestore
         const ref = doc(db, "latihan", editId)
-        await updateDoc(ref, { title, desc, difficulty, code, link })
+        await updateDoc(ref, { title, desc, difficulty, code })
       } else {
         // tambah baru ke Firestore
         await addDoc(collection(db, "latihan"), {
@@ -93,7 +91,6 @@ export default function AdminLatihanPage() {
           desc,
           difficulty,
           code,
-          link,
           createdAt: serverTimestamp(),
         })
       }
@@ -122,7 +119,6 @@ export default function AdminLatihanPage() {
     setDesc(item.desc || "")
     setDifficulty(item.difficulty || "")
     setCode(item.code || "")
-    setLink(item.link || "")
   }
 
   return (
@@ -269,13 +265,6 @@ export default function AdminLatihanPage() {
             value={code}
             onChange={(e: any) => setCode(e.target.value)}
             className="border p-2 rounded min-h-[100px] bg-background shadow-sm"
-          />
-          <Input
-            type="text"
-            placeholder="Link Wokwi (opsional)"
-            value={link}
-            onChange={(e: any) => setLink(e.target.value)}
-            className="border p-2 rounded bg-background shadow-sm"
           />
 
           <div className="flex gap-3">

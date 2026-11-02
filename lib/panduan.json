@@ -1,0 +1,176 @@
+{
+  "judul": "Buku Panduan Penggunaan Website",
+  "subjudul": "Media Pembelajaran Berbasis Website dengan Sistem Latihan Terkunci untuk Praktik Pemrograman Sistem Embedded di SMK Negeri 3 Yogyakarta",
+  "umum": [
+    {
+      "judul": "Membuka website",
+      "gambar": "Halaman utama (Selamat Datang)",
+      "langkah": [
+        "Buka peramban (Google Chrome, Microsoft Edge, atau Mozilla Firefox) pada laptop, komputer, atau ponsel.",
+        "Ketik alamat website yang diberikan guru, lalu tekan Enter.",
+        "Halaman utama menampilkan penjelasan singkat website dan tombol Mulai Belajar.",
+        "Klik Mulai Belajar untuk menuju halaman login."
+      ]
+    },
+    {
+      "judul": "Tombol pada bagian atas halaman",
+      "gambar": "Bagian atas halaman (header) setelah login",
+      "langkah": [
+        "← Kembali: kembali ke halaman yang dibuka sebelumnya.",
+        "Ikon rumah: kembali ke halaman utama.",
+        "Panduan: membuka halaman panduan ini.",
+        "Logout (pojok kanan): keluar dari akun. Tombol ini sengaja diletakkan terpisah agar tidak tertekan tanpa sengaja."
+      ]
+    }
+  ],
+  "siswa": [
+    {
+      "judul": "Login sebagai siswa",
+      "gambar": "Halaman login, tab Siswa",
+      "langkah": [
+        "Pada halaman login, pilih tab Siswa.",
+        "Pilih nama Anda pada daftar (format: nomor absen - nama).",
+        "Masukkan password. Password awal adalah nomor absen Anda.",
+        "Klik Login. Jika berhasil, dashboard siswa akan terbuka."
+      ],
+      "catatan": "Segera ganti password awal melalui menu Pengaturan agar akun Anda aman."
+    },
+    {
+      "judul": "Mengenal dashboard siswa",
+      "gambar": "Dashboard siswa",
+      "langkah": [
+        "Bagian tengah menampilkan jumlah topik teori, latihan praktik, dan lembar tugas yang tersedia.",
+        "Menu di sebelah kiri: Lihat Teori, Latihan Praktik, Lembar Tugas, dan Pengaturan."
+      ]
+    },
+    {
+      "judul": "Membaca materi teori",
+      "gambar": "Halaman Teori",
+      "langkah": [
+        "Klik Lihat Teori pada dashboard.",
+        "Pilih topik pada Daftar Topik di sebelah kiri.",
+        "Baca materi beserta gambar yang menyertainya."
+      ]
+    },
+    {
+      "judul": "Mengerjakan latihan terkunci",
+      "gambar": "Halaman Latihan Praktik saat mengetik kode",
+      "langkah": [
+        "Klik Latihan Praktik pada dashboard, lalu pilih latihan pada Daftar Latihan.",
+        "Contoh program tampil samar di dalam kotak kode sebagai panduan.",
+        "Ketik ulang contoh program huruf demi huruf. Hanya karakter yang benar yang diterima; jika salah ketik, huruf tidak akan muncul.",
+        "Salin dan tempel (copy-paste) tidak dapat digunakan, jadi Anda harus mengetik sendiri.",
+        "Timer berjalan otomatis sejak Anda mulai mengetik dan berhenti ketika kode selesai.",
+        "Klik Reset Kode jika ingin mengulang dari awal.",
+        "Setelah kode lengkap, klik Submit Latihan. Latihan yang sudah dikirim diberi tanda ✅ Selesai.",
+        "Klik Copy Kode untuk menyalin kode yang sudah selesai ke Arduino IDE, lalu unggah ke ESP32 sesuai jobsheet."
+      ],
+      "catatan": "Pahami fungsi setiap baris saat mengetik. Tujuan latihan ini adalah memahami logika program, bukan sekadar cepat selesai."
+    },
+    {
+      "judul": "Mengerjakan lembar tugas",
+      "gambar": "Halaman Lembar Tugas",
+      "langkah": [
+        "Klik Lembar Tugas pada dashboard, lalu pilih tugas pada Daftar Tugas.",
+        "Tulis jawaban pada kolom di bawah setiap pertanyaan.",
+        "Klik Kirim Jawaban.",
+        "Untuk mengubah jawaban yang sudah dikirim, klik Edit Jawaban, perbaiki jawaban, lalu kirim kembali."
+      ]
+    },
+    {
+      "judul": "Mengganti password",
+      "gambar": "Halaman Pengaturan siswa",
+      "langkah": [
+        "Klik Pengaturan pada dashboard.",
+        "Isi Password Lama, Password Baru, dan Konfirmasi Password Baru.",
+        "Klik Simpan Perubahan."
+      ]
+    }
+  ],
+  "guru": [
+    {
+      "judul": "Login sebagai guru",
+      "gambar": "Halaman login, tab Guru",
+      "langkah": [
+        "Pada halaman login, pilih tab Guru.",
+        "Masukkan nama guru dan password yang telah didaftarkan.",
+        "Klik Login. Jika berhasil, dashboard guru akan terbuka."
+      ]
+    },
+    {
+      "judul": "Mengenal dashboard guru",
+      "gambar": "Dashboard guru",
+      "langkah": [
+        "Bagian tengah menampilkan jumlah topik teori, latihan, lembar tugas, dan siswa.",
+        "Menu di sebelah kiri: Kelola Teori, Kelola Praktik, Kelola Tugas, Kelola Murid, Pengumpulan Tugas, Progress Latihan, Ke dashboard murid, dan Pengaturan.",
+        "Menu Kelola akun Guru hanya tampil untuk akun superadmin."
+      ]
+    },
+    {
+      "judul": "Mengelola materi teori",
+      "gambar": "Halaman Kelola Teori",
+      "langkah": [
+        "Klik Kelola Teori.",
+        "Isi Judul, Deskripsi, Isi teori, dan URL Gambar (opsional).",
+        "Klik Tambah Topik. Topik baru muncul pada Daftar Topik.",
+        "Untuk mengubah topik, klik topik pada daftar, ubah isinya, lalu klik Simpan Perubahan. Klik Hapus untuk menghapus topik."
+      ]
+    },
+    {
+      "judul": "Mengelola latihan terkunci",
+      "gambar": "Halaman Kelola Praktik",
+      "langkah": [
+        "Klik Kelola Praktik.",
+        "Isi Judul, Deskripsi, tingkat kesulitan (Mudah, Menengah, atau Sulit), dan Kode Program yang harus diketik ulang siswa.",
+        "Klik Tambah Latihan.",
+        "Untuk mengubah latihan, klik latihan pada daftar, ubah isinya, lalu klik Simpan Perubahan. Klik Hapus untuk menghapus latihan."
+      ],
+      "catatan": "Periksa kembali kode program sebelum disimpan. Siswa harus mengetik kode persis sama, termasuk spasi dan tanda baca."
+    },
+    {
+      "judul": "Mengelola lembar tugas",
+      "gambar": "Halaman Kelola Tugas",
+      "langkah": [
+        "Klik Kelola Tugas, isi judul tugas, lalu klik Tambah Tugas.",
+        "Pilih tugas, lalu isi Pertanyaan baru dan Jawaban baru (kunci jawaban), kemudian klik Tambah.",
+        "Kunci jawaban hanya terlihat oleh guru, tidak oleh siswa.",
+        "Gunakan Edit Pertanyaan dan Update untuk memperbaiki pertanyaan."
+      ]
+    },
+    {
+      "judul": "Mengelola akun siswa",
+      "gambar": "Halaman Kelola Murid",
+      "langkah": [
+        "Klik Kelola Murid.",
+        "Isi Nama Murid dan Nomor Absen / Nomor Siswa, lalu klik Tambah Murid.",
+        "Password awal siswa sama dengan nomor absennya. Sampaikan kepada siswa agar segera menggantinya.",
+        "Klik nama siswa untuk mengubah data, atau klik Hapus untuk menghapus akun."
+      ]
+    },
+    {
+      "judul": "Melihat pengumpulan tugas",
+      "gambar": "Halaman Pengumpulan Tugas",
+      "langkah": [
+        "Klik Pengumpulan Tugas, lalu pilih tugas.",
+        "Klik nama siswa untuk melihat jawabannya.",
+        "Klik ← Kembali untuk kembali ke daftar siswa."
+      ]
+    },
+    {
+      "judul": "Melihat progress latihan",
+      "gambar": "Halaman Progress Latihan",
+      "langkah": [
+        "Klik Progress Latihan, lalu pilih latihan.",
+        "Daftar siswa yang sudah menyelesaikan latihan tampil beserta waktu pengerjaannya (⏱)."
+      ]
+    },
+    {
+      "judul": "Pengaturan dan akun guru",
+      "gambar": "Halaman Pengaturan guru",
+      "langkah": [
+        "Klik Pengaturan untuk mengganti password: isi Password Lama, Password Baru, dan Konfirmasi Password Baru, lalu klik Simpan Perubahan.",
+        "Superadmin dapat menambah akun guru melalui Kelola akun Guru dengan mengisi Nama Guru dan Password."
+      ]
+    }
+  ]
+}

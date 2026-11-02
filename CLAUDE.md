@@ -23,8 +23,12 @@ It does **not** lock the order of exercises — any exercise can be opened from 
 ## Open items
 - The API key was committed in old git history. Restrict or rotate it in Google Cloud Console.
 - Thesis text that doesn't match the website:
-  - BAB II/III list **simulasi rangkaian berbasis web** as a main feature — the website has none.
+  - Wokwi simulation links were removed from the website on 3 Nov 2026 (student dashboard button, "Jalankan Simulasi" button, admin "Link Wokwi" field). BAB I–III, the modul and jobsheet still mention simulation and need rewording.
+  - The jobsheet/modul describe "Latihan Terkunci Tahap 1–6" (each stage opens after the previous one). The website does not lock order yet.
+  - BAB IV is almost entirely another thesis (Radio Kontrol 6 Channel, SMK N 2, XI TAV). Full list: `D:\skripsi\CATATAN_REVISI_SKRIPSI.md`.
   - BAB III says backend uses **REST API + Prisma** — it actually uses Firebase Firestore.
   - BAB III instrument section mentions **"elevator trainer"** (copied from another thesis).
   - BAB II mentions **kuis** — the website has none.
+- User guide: `/panduan` page (`app/panduan/page.tsx`) reads its text from `lib/panduan.json`. The Word book `D:\skripsi\BUKU_PANDUAN_PENGGUNAAN_WEBSITE.docx` was generated from the same JSON, so update the JSON first when the guide changes.
+- Official thesis title: "Pengembangan Media Pembelajaran Berbasis Website dengan Sistem Latihan Terkunci untuk Praktik Pemrograman Sistem Embedded di SMK Negeri 3 Yogyakarta". Author Maulana Rizal Ramadhan, NIM 21518241051.
 - Professor's feedback done: Home button moved away from Logout, Back button ("← Kembali") added in `components/ui/header.tsx`; Home goes to `/`.
