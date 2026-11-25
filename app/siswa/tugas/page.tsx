@@ -13,11 +13,8 @@ import {
   orderBy,
 } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
-
-interface Question {
-  question: string;
-  answer: string; // jawaban kunci guru
-}
+import { Question, nomorSoal } from "@/lib/tugas";
+import SoalView from "@/components/tugas/soal-view";
 
 interface Tugas {
   id: string;
@@ -183,26 +180,20 @@ export default function MuridTugasPage() {
           {selected ? (
             <>
               <h2 className="text-xl font-bold mb-3">{selected.title}</h2>
-              <ol className="list-decimal pl-6 space-y-4">
-                {selected.questions.map((q, i) => (
-                  <li key={i}>
-                    <p className="mb-1">{q.question}</p>
-                    {isSubmitted ? (
-                      <p className="p-2 border rounded bg-background">
-                        {answers[selected.id]?.[i] || "-"}
-                      </p>
-                    ) : (
-                      <textarea
-                        className="w-full border rounded p-2 bg-background"
-                        value={answers[selected.id]?.[i] || ""}
-                        onChange={(e) =>
-                          handleAnswerChange(i, e.target.value)
-                        }
-                      />
-                    )}
-                  </li>
-                ))}
-              </ol>
+              <div className="space-y-5">
+                {(() => {
+                  const nomor = nomorSoal(selected.questions);
+                  return selected.questions.map((q, i) => (
+                    <SoalView
+                      key={i}
+                      q={q}
+                      nomor={nomor[i]}
+                      value={answers[selected.id]?.[i]}
+                      onChange={isSubmitted ? undefined : (v) => handleAnswerChange(i, v)}
+                    />
+                  ));
+                })()}
+              </div>
 
               {/* tampilkan tombol hanya jika bukan guru */}
           {!isGuru && (

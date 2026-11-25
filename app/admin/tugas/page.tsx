@@ -12,15 +12,13 @@ import {
   query,
   orderBy,
   serverTimestamp,
-  arrayUnion,
 } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Question, nomorSoal } from "@/lib/tugas";
+import SoalView from "@/components/tugas/soal-view";
+import SoalEditor from "@/components/tugas/soal-editor";
 
-interface Question {
-  question: string;
-  answer: string;
-}
 interface Tugas {
   id: string;
   title: string;
@@ -32,12 +30,7 @@ export default function AdminTugasPage() {
   const [title, setTitle] = useState("");
   const [editId, setEditId] = useState<string | null>(null);
   const [editQuestionIndex, setEditQuestionIndex] = useState<number | null>(null);
-  const [editQuestion, setEditQuestion] = useState("");
-  const [editAnswer, setEditAnswer] = useState("");
 
-  // untuk pertanyaan
-  const [newQuestion, setNewQuestion] = useState("");
-  const [newAnswer, setNewAnswer] = useState("");
   useEffect(() => {
     const q = query(collection(db, "tugas"), orderBy("createdAt", "asc"));
     const unsub = onSnapshot(q, (snapshot) => {
@@ -82,64 +75,42 @@ export default function AdminTugasPage() {
     }
   };
 
-  const handleAddQuestion = async (id: string) => {
-  if (!newQuestion.trim() || !newAnswer.trim()) return;
-  try {
-    await updateDoc(doc(db, "tugas", id), {
-      questions: arrayUnion({
-        question: newQuestion.trim(),
-        answer: newAnswer.trim(),
-      }),
-    });
-    setNewQuestion("");
-    setNewAnswer("");
-  } catch (err) {
-    console.error("Error menambah pertanyaan:", err);
-  }
-};
-  
-const handleUpdateQuestion = async (id: string) => {
-  if (editQuestionIndex === null) return;
-
-  try {
+  // Semua perubahan soal menulis ulang array questions (urutan soal penting, seperti di jobsheet)
+  const simpanSoal = async (id: string, ubah: (qs: Question[]) => Question[]) => {
     const tugas = tugasList.find((t) => t.id === id);
     if (!tugas) return;
-
-    const newQuestions = [...tugas.questions];
-    newQuestions[editQuestionIndex] = {
-      question: editQuestion.trim(),
-      answer: editAnswer.trim(),
-    };
-
-    await updateDoc(doc(db, "tugas", id), { questions: newQuestions });
-
-    setEditQuestionIndex(null);
-    setEditQuestion("");
-    setEditAnswer("");
-  } catch (err) {
-    console.error("Error update pertanyaan:", err);
-  }
-};
-
-const handleDeleteQuestion = async (id: string, index: number) => {
-  try {
-    const tugas = tugasList.find((t) => t.id === id);
-    if (!tugas) return;
-
-    const newQuestions = tugas.questions.filter((_, i) => i !== index);
-
-    await updateDoc(doc(db, "tugas", id), { questions: newQuestions });
-
-    // kalau sedang edit pertanyaan yang dihapus → reset state
-    if (editQuestionIndex === index) {
-      setEditQuestionIndex(null);
-      setEditQuestion("");
-      setEditAnswer("");
+    try {
+      await updateDoc(doc(db, "tugas", id), { questions: ubah([...tugas.questions]) });
+    } catch (err) {
+      console.error("Error menyimpan pertanyaan:", err);
     }
-  } catch (err) {
-    console.error("Error menghapus pertanyaan:", err);
-  }
-};
+  };
+
+  const handleAddQuestion = (id: string, q: Question) => simpanSoal(id, (qs) => [...qs, q]);
+
+  const handleUpdateQuestion = async (id: string, q: Question) => {
+    if (editQuestionIndex === null) return;
+    const index = editQuestionIndex;
+    await simpanSoal(id, (qs) => qs.map((lama, i) => (i === index ? q : lama)));
+    setEditQuestionIndex(null);
+  };
+
+  const handleMoveQuestion = (id: string, index: number, arah: -1 | 1) =>
+    simpanSoal(id, (qs) => {
+      const tujuan = index + arah;
+      if (tujuan < 0 || tujuan >= qs.length) return qs;
+      [qs[index], qs[tujuan]] = [qs[tujuan], qs[index]];
+      return qs;
+    });
+
+  const handleDeleteQuestion = async (id: string, index: number) => {
+    if (!confirm("Hapus soal ini?")) return;
+    await simpanSoal(id, (qs) => qs.filter((_, i) => i !== index));
+    // kalau sedang edit pertanyaan yang dihapus → reset state
+    if (editQuestionIndex === index) setEditQuestionIndex(null);
+  };
+
+  const tugasAktif = tugasList.find((t) => t.id === editId);
 
   return (
     <div className="flex h-screen bg-warna3">
@@ -159,6 +130,7 @@ const handleDeleteQuestion = async (id: string, index: number) => {
               onClick={() => {
                 setEditId(item.id);
                 setTitle(item.title);
+                setEditQuestionIndex(null);
               }}
             >
               <h3 className=" rounded-md font-semibold">
@@ -232,8 +204,6 @@ const handleDeleteQuestion = async (id: string, index: number) => {
                   setEditId(null);
                   setTitle("");
                   setEditQuestionIndex(null);
-                  setEditQuestion("");
-                  setEditAnswer("");
                 }}
               >
                 Batal
@@ -242,89 +212,55 @@ const handleDeleteQuestion = async (id: string, index: number) => {
           </div>
 
           {/* Form pertanyaan */}
-          <ul className="list-disc mb-3 space-y-3 pt-2 pb-2">
-  {editId &&
-    tugasList.find((t) => t.id === editId)?.questions?.map((q, i) => {
-      const isActive = i === editQuestionIndex;
-      return (
-        <li key={i} className="flex justify-between items-start gap-2">
-          <div
-            className={`cursor-pointer flex-1 p-2 rounded transition-colors 
-              ${isActive 
-                ? "bg-warna4 text-background border border-warna1 font-bold text-lg" 
-                : "bg-warna1 text-background hover:bg-warna2"}`}
-            onClick={() => {
-              setEditQuestionIndex(i);
-              setEditQuestion(q.question);
-              setEditAnswer(q.answer);
-            }}
-          >
-            <span>{q.question}</span>
-            <div className="text-sm">Jawaban: {q.answer}</div>
-          </div>
-          <div className="items-center border-l pl-2 border-foreground">
-            <Button
-              size="sm"
-              variant="destructive"
-              className="text-background h-12 bg-warna6"
-              onClick={() => handleDeleteQuestion(editId!, i)}
-            >
-              Hapus
-            </Button>
-          </div>
-        </li>
-      );
-    })}
-</ul>
-                  {editId && (
-  editQuestionIndex !== null ? (
-    <div className="mt-4 p-4 border rounded-lg bg-warna3">
-      <h3 className="font-bold mb-2">Edit Pertanyaan</h3>
-      <Input
-        value={editQuestion}
-        onChange={(e) => setEditQuestion(e.target.value)}
-        placeholder="Edit pertanyaan..."
-        className="mb-2 bg-background rounded h-10"
-      />
-      <Input
-        value={editAnswer}
-        onChange={(e) => setEditAnswer(e.target.value)}
-        placeholder="Edit jawaban..."
-        className="mb-2 bg-background rounded h-10"
-      />
-      <div className="flex gap-2">
-        <Button onClick={() => handleUpdateQuestion(editId!)}>Update</Button>
-        <Button
-          variant="secondary"
-          onClick={() => {
-            setEditQuestionIndex(null);
-            setEditQuestion("");
-            setEditAnswer("");
-          }}
-        >
-          Batal
-        </Button>
-      </div>
-    </div>
-  ) : (
-    <div className="mt-4 p-4 border rounded-lg bg-warna3">
-      <h3 className="font-bold mb-2">Tambah Pertanyaan Baru</h3>
-      <Input
-        value={newQuestion}
-        onChange={(e) => setNewQuestion(e.target.value)}
-        placeholder="Pertanyaan baru..."
-        className="mb-2 bg-background rounded h-10"
-      />
-      <Input
-        value={newAnswer}
-        onChange={(e) => setNewAnswer(e.target.value)}
-        placeholder="Jawaban baru..."
-        className="mb-2 bg-background rounded h-10"
-      />
-      <Button onClick={() => handleAddQuestion(editId!)}>Tambah</Button>
-    </div>
-  )
-)}
+          {tugasAktif && (
+            <ul className="mb-3 space-y-3 pt-2 pb-2">
+              {(() => {
+                const nomor = nomorSoal(tugasAktif.questions);
+                return tugasAktif.questions.map((q, i) => (
+                  <li
+                    key={i}
+                    className={`flex items-start gap-2 rounded-lg bg-background p-3 ${
+                      i === editQuestionIndex ? "border-2 border-warna1" : "border border-warna4/20"
+                    }`}
+                  >
+                    <div className="flex-1 min-w-0">
+                      <SoalView q={q} nomor={nomor[i]} tampilKunci />
+                    </div>
+                    <div className="flex flex-col gap-1 border-l pl-2 border-foreground/30">
+                      <div className="flex gap-1">
+                        <Button size="sm" variant="secondary" title="Naikkan" disabled={i === 0}
+                          onClick={() => handleMoveQuestion(tugasAktif.id, i, -1)}>↑</Button>
+                        <Button size="sm" variant="secondary" title="Turunkan" disabled={i === tugasAktif.questions.length - 1}
+                          onClick={() => handleMoveQuestion(tugasAktif.id, i, 1)}>↓</Button>
+                      </div>
+                      <Button size="sm" onClick={() => setEditQuestionIndex(i)}>Edit</Button>
+                      <Button size="sm" className="text-background bg-warna6"
+                        onClick={() => handleDeleteQuestion(tugasAktif.id, i)}>Hapus</Button>
+                    </div>
+                  </li>
+                ));
+              })()}
+            </ul>
+          )}
+
+          {tugasAktif &&
+            (editQuestionIndex !== null && tugasAktif.questions[editQuestionIndex] ? (
+              <SoalEditor
+                key={`edit-${editQuestionIndex}`}
+                awal={tugasAktif.questions[editQuestionIndex]}
+                judul="Edit Soal"
+                labelSimpan="Update"
+                onSimpan={(q) => handleUpdateQuestion(tugasAktif.id, q)}
+                onBatal={() => setEditQuestionIndex(null)}
+              />
+            ) : (
+              <SoalEditor
+                key={`baru-${tugasAktif.id}`}
+                judul="Tambah Soal Baru"
+                labelSimpan="Tambah"
+                onSimpan={(q) => handleAddQuestion(tugasAktif.id, q)}
+              />
+            ))}
         </div> 
       </main>
     </div>

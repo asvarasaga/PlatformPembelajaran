@@ -72,7 +72,8 @@
       "gambar": "Halaman Lembar Tugas",
       "langkah": [
         "Klik Lembar Tugas pada dashboard, lalu pilih tugas pada Daftar Tugas.",
-        "Tulis jawaban pada kolom di bawah setiap pertanyaan.",
+        "Baca petunjuk setiap bagian (kotak berwarna) beserta contoh program atau gambar bila ada.",
+        "Jawab setiap soal sesuai bentuknya: tulis jawaban pada kolom isian, pilih satu jawaban pada pilihan ganda, isi sel kosong pada tabel, atau beri tanda ✓ dan catatan pada daftar periksa.",
         "Klik Kirim Jawaban.",
         "Untuk mengubah jawaban yang sudah dikirim, klik Edit Jawaban, perbaiki jawaban, lalu kirim kembali."
       ]
@@ -132,10 +133,16 @@
       "gambar": "Halaman Kelola Tugas",
       "langkah": [
         "Klik Kelola Tugas, isi judul tugas, lalu klik Tambah Tugas.",
-        "Pilih tugas, lalu isi Pertanyaan baru dan Jawaban baru (kunci jawaban), kemudian klik Tambah.",
-        "Kunci jawaban hanya terlihat oleh guru, tidak oleh siswa.",
-        "Gunakan Edit Pertanyaan dan Update untuk memperbaiki pertanyaan."
-      ]
+        "Pilih tugas pada daftar, lalu pilih Jenis soal: Petunjuk / Bagian, Isian / Uraian, Pilihan Ganda / Benar-Salah, Tabel Isian, atau Daftar Periksa (✓).",
+        "Petunjuk / Bagian: teks langkah kerja tanpa jawaban, dapat dilengkapi contoh program dan URL gambar.",
+        "Isian / Uraian: tulis pertanyaan dan kunci jawaban. Kosongkan kunci untuk soal uraian atau kesimpulan.",
+        "Pilihan Ganda: tulis satu pilihan per baris lalu pilih kunci jawaban. Tombol Isi Benar / Salah mengisi pilihan Benar dan Salah secara otomatis.",
+        "Tabel Isian: tulis nama kolom dipisah tanda |, lalu tulis satu baris tabel per garis dengan sel dipisah tanda |. Sel yang dikosongkan akan diisi siswa.",
+        "Daftar Periksa: tulis satu langkah pemeriksaan per baris. Siswa memberi tanda ✓ dan catatan pada setiap langkah.",
+        "Periksa Pratinjau tampilan siswa, lalu klik Tambah. Gunakan tombol ↑ ↓ untuk mengatur urutan soal, Edit untuk mengubah, dan Hapus untuk menghapus.",
+        "Kunci jawaban hanya terlihat oleh guru, tidak oleh siswa."
+      ],
+      "catatan": "Susun soal mengikuti urutan jobsheet: Petunjuk untuk setiap Bagian, diikuti tabel atau pertanyaan pada bagian tersebut."
     },
     {
       "judul": "Mengelola akun siswa",
@@ -153,6 +160,7 @@
       "langkah": [
         "Klik Pengumpulan Tugas, lalu pilih tugas.",
         "Klik nama siswa untuk melihat jawabannya.",
+        "Jawaban isian dan pilihan ganda yang sesuai kunci diberi bingkai hijau, yang tidak sesuai diberi bingkai merah. Tabel, daftar periksa, dan uraian tanpa kunci diperiksa langsung oleh guru.",
         "Klik ← Kembali untuk kembali ke daftar siswa."
       ]
     },

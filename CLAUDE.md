@@ -29,6 +29,7 @@ It does **not** lock the order of exercises — any exercise can be opened from 
   - BAB III says backend uses **REST API + Prisma** — it actually uses Firebase Firestore.
   - BAB III instrument section mentions **"elevator trainer"** (copied from another thesis).
   - BAB II mentions **kuis** — the website has none.
+- Tugas question types (added 25 Nov 2026, matching the jobsheet): petunjuk, isian, pilihan (incl. Benar/Salah), tabel, centang. Types/helpers in `lib/tugas.ts`, rendering in `components/tugas/`. Old questions without `type` count as `isian`. Table and checklist answers are stored as JSON strings (Firestore forbids nested arrays).
 - User guide: `/panduan` page (`app/panduan/page.tsx`) reads its text from `lib/panduan.json`. The Word book `D:\skripsi\BUKU_PANDUAN_PENGGUNAAN_WEBSITE.docx` was generated from the same JSON, so update the JSON first when the guide changes.
 - Official thesis title: "Pengembangan Media Pembelajaran Berbasis Website dengan Sistem Latihan Terkunci untuk Praktik Pemrograman Sistem Embedded di SMK Negeri 3 Yogyakarta". Author Maulana Rizal Ramadhan, NIM 21518241051.
 - Professor's feedback done: Home button moved away from Logout, Back button ("← Kembali") added in `components/ui/header.tsx`; Home goes to `/`.

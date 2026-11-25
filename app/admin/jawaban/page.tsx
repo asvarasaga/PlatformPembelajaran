@@ -4,12 +4,8 @@ import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
-import { Link } from "lucide-react";
-
-interface Question {
-  question: string;
-  answer: string;
-}
+import { Question, nomorSoal } from "@/lib/tugas";
+import SoalView from "@/components/tugas/soal-view";
 
 interface Tugas {
   id: string;
@@ -129,31 +125,22 @@ export default function JawabanMuridPage() {
                     {selectedJawaban.namaSiswa} ({selectedJawaban.nomorSiswa})
                   </h3>
 
-                  <ol className="list-decimal pl-6 space-y-4">
-                    {selected.questions.map((q, i) => {
-                      const jawabanMurid =
-                        selectedJawaban.answers[selected.id]?.[i] || "-";
-                      const benar =
-                        jawabanMurid.trim().toLowerCase() ===
-                        q.answer.trim().toLowerCase();
-
-                      return (
-                        <li key={i} className="bg-warna3 w-full rounded">
-                          <p className="font-semibold ml-2">{q.question}</p>
-                          <p
-                            className={`p-2 border rounded inline-block ml-2 ${
-                              benar ? "bg-background border-mudah border-2 rounded-lg gap-2" : "bg-background border-sulit border-2 rounded-lg gap-2"
-                            }`}
-                          >
-                            {jawabanMurid}
-                          </p>
-                          <p className="text-sm text-muted-foreground ml-2">
-                            Kunci: {q.answer}
-                          </p>
-                        </li>
-                      );
-                    })}
-                  </ol>
+                  {/* hijau = sesuai kunci, merah = tidak sesuai; tabel, daftar periksa, dan uraian tanpa kunci diperiksa guru */}
+                  <div className="space-y-4">
+                    {(() => {
+                      const nomor = nomorSoal(selected.questions);
+                      return selected.questions.map((q, i) => (
+                        <div key={i} className="bg-warna3 w-full rounded p-2">
+                          <SoalView
+                            q={q}
+                            nomor={nomor[i]}
+                            value={selectedJawaban.answers?.[selected.id]?.[i]}
+                            tampilKunci
+                          />
+                        </div>
+                      ));
+                    })()}
+                  </div>
                 </div>
               )}
             </>
