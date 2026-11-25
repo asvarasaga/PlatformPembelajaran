@@ -133,7 +133,8 @@ export default function TheoryPage() {
                 </div>
               )}
 
-              <p className="text-lg leading-relaxed text-muted-foreground">
+              {/* whitespace-pre-line: baris baru (Enter) yang diketik guru tetap tampil sebagai paragraf */}
+              <p className="text-lg leading-relaxed text-muted-foreground whitespace-pre-line">
                 {currentTopic.teori}
               </p>
             </>
