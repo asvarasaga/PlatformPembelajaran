@@ -26,6 +26,8 @@ export default function LatihanPage() {
   const timerRef = useRef <NodeJS.Timeout | null>(null)
   const startTimeRef = useRef<number | null>(null)
   const intervalRef = useRef<NodeJS.Timeout | null>(null)
+  // kode contoh (samar) ikut digulir bersama kotak ketik agar barisnya tetap sejajar
+  const contohRef = useRef<HTMLPreElement | null>(null)
   // 🔹 Reset kode
   const resetUserCode = () => {
     setUserCode("")
@@ -292,7 +294,7 @@ const resetTimer = () => {
             </div>
             
             <div className="relative w-full h-64 mb-4">
-              <pre className="absolute inset-0 bg-black text-muted-foreground p-4 rounded-lg overflow-x-auto opacity-40 pointer-events-none font-mono">
+              <pre ref={contohRef} className="absolute inset-0 bg-black text-muted-foreground p-4 rounded-lg overflow-hidden whitespace-pre opacity-40 pointer-events-none font-mono text-sm leading-6">
                 {currentLatihan.code}
               </pre>
 
@@ -316,7 +318,13 @@ const resetTimer = () => {
       setUserCode(input)
     }
   }}
-  className="absolute inset-0 w-full h-full p-4 bg-transparent font-mono text-foreground overflow-x-auto rounded-lg resize-none"
+  wrap="off"
+  onScroll={(e) => {
+    if (!contohRef.current) return
+    contohRef.current.scrollTop = e.currentTarget.scrollTop
+    contohRef.current.scrollLeft = e.currentTarget.scrollLeft
+  }}
+  className="absolute inset-0 w-full h-full p-4 bg-transparent font-mono text-sm leading-6 whitespace-pre text-foreground overflow-auto rounded-lg resize-none"
   onCopy={(e) => e.preventDefault()}
   onPaste={(e) => e.preventDefault()}
   onCut={(e) => e.preventDefault()}

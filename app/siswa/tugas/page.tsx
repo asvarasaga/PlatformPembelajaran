@@ -148,9 +148,9 @@ export default function MuridTugasPage() {
 
   return (
     <div className="p-6">
-      <div className="flex gap-6">
+      <div className="flex flex-col md:flex-row gap-6">
         {/* Sidebar daftar tugas */}
-        <div className="w-64 bg-warna5 p-4 rounded-lg shadow">
+        <div className="w-full md:w-64 shrink-0 bg-warna5 p-4 rounded-lg shadow">
           <ul className="space-y-2">
             <h1 className="text-2xl font-bold mb-4">Daftar Tugas</h1>
             {tugasList.length === 0 ? (
@@ -176,7 +176,7 @@ export default function MuridTugasPage() {
         </div>
 
         {/* Detail tugas */}
-        <div className="flex-1 bg-warna5 p-4 rounded-lg shadow">
+        <div className="flex-1 min-w-0 bg-warna5 p-4 rounded-lg shadow">
           {selected ? (
             <>
               <h2 className="text-xl font-bold mb-3">{selected.title}</h2>
