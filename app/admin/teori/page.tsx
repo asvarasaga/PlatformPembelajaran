@@ -224,8 +224,14 @@ export default function AdminTeoriPage() {
             placeholder="Isi teori"
             value={teori}
             onChange={(e) => setTeori(e.target.value)}
-            className="border p-2 rounded min-h-[100px] bg-background shadow"
+            className="border p-2 rounded min-h-[200px] bg-background shadow font-mono text-sm"
           />
+          {/* format dibaca oleh components/teori-isi.tsx */}
+          <p className="-mt-2 text-xs text-muted-foreground">
+            Format: <code>## Judul bagian</code>, <code>### Subjudul</code>, <code>```</code> di awal dan akhir
+            contoh program, <code>| sel | sel |</code> untuk tabel, <code>&gt; teks</code> untuk kotak perhatian,{" "}
+            <code>![keterangan](/teori/gambar.png)</code> untuk gambar. Teks biasa tetap tampil per baris.
+          </p>
           <input
             type="text"
             placeholder="URL Gambar"

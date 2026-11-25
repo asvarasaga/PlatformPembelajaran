@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Head from "next/head";
 import { db } from "@/lib/firebase";
 import { collection, getDocs, orderBy, query } from "firebase/firestore";
+import TeoriIsi from "@/components/teori-isi";
 
 
 export default function TheoryPage() {
@@ -133,10 +134,7 @@ export default function TheoryPage() {
                 </div>
               )}
 
-              {/* whitespace-pre-line: baris baru (Enter) yang diketik guru tetap tampil sebagai paragraf */}
-              <p className="text-lg leading-relaxed text-muted-foreground whitespace-pre-line">
-                {currentTopic.teori}
-              </p>
+              <TeoriIsi isi={currentTopic.teori || ""} />
             </>
           ) : (
             <p className="text-muted-foreground">Tidak ada topik yang dipilih.</p>

@@ -48,8 +48,8 @@
       "gambar": "Halaman Teori",
       "langkah": [
         "Klik Lihat Teori pada dashboard.",
-        "Pilih topik pada Daftar Topik di sebelah kiri.",
-        "Baca materi beserta gambar yang menyertainya."
+        "Pilih topik pada Daftar Topik di sebelah kiri. Modul I–VI berisi materi pendukung Jobsheet 1–6.",
+        "Baca materi beserta tabel, contoh program, dan gambar yang menyertainya."
       ]
     },
     {
@@ -113,6 +113,7 @@
       "langkah": [
         "Klik Kelola Teori.",
         "Isi Judul, Deskripsi, Isi teori, dan URL Gambar (opsional).",
+        "Isi teori dapat diberi format: ## untuk judul bagian, ### untuk subjudul, ``` di awal dan akhir contoh program, | sel | sel | untuk tabel, > untuk kotak perhatian, dan ![keterangan](alamat gambar) untuk gambar. Petunjuk format juga tampil di bawah kolom Isi teori.",
         "Klik Tambah Topik. Topik baru muncul pada Daftar Topik.",
         "Untuk mengubah topik, klik topik pada daftar, ubah isinya, lalu klik Simpan Perubahan. Klik Hapus untuk menghapus topik."
       ]
