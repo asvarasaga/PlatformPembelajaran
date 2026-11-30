@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
 import { collection, getDocs, query, where } from "firebase/firestore";
+import { SUPERADMIN_NAMA, bootstrapSuperadmin } from "@/lib/superadmin";
 
 interface Siswa {
   id: string;
@@ -17,11 +18,6 @@ interface Guru {
   nama: string;
   password: string;
 }
-
-const DEFAULT_ADMIN = {
-  nama: "superadmin",
-  password: "123456",
-};
 
 export default function LoginPage() {
   const router = useRouter();
@@ -77,16 +73,12 @@ export default function LoginPage() {
     setError("");
 
     if (loginType === "guru") {
-      if (username === DEFAULT_ADMIN.nama && password === DEFAULT_ADMIN.password) {
-        localStorage.setItem("isGuru", "true");
-        localStorage.setItem("namaGuru", DEFAULT_ADMIN.nama);
-        localStorage.setItem("lastActivity", Date.now().toString());
-        window.dispatchEvent(new Event("loginChange"));
-        router.push("/admin/dashboard");
-        return;
-      }
-
       try {
+        // Instalasi baru: buat akun superadmin default di Firestore
+        if (username === SUPERADMIN_NAMA) {
+          await bootstrapSuperadmin(password);
+        }
+
         const q = query(
           collection(db, "guru"),
           where("nama", "==", username),

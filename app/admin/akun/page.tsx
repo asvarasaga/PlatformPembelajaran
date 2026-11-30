@@ -12,6 +12,7 @@ import {
 } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SUPERADMIN_NAMA } from "@/lib/superadmin";
 
 export default function GuruPage() {
   const [nama, setNama] = useState("");
@@ -24,10 +25,11 @@ export default function GuruPage() {
   async function fetchGuru() {
     setLoading(true);
     const querySnapshot = await getDocs(collection(db, "guru"));
-    const data = querySnapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    }));
+    // Akun superadmin tidak ditampilkan di sini agar tidak terhapus/terubah;
+    // passwordnya diganti lewat halaman Pengaturan.
+    const data = querySnapshot.docs
+      .map((doc) => ({ id: doc.id, ...doc.data() }) as any)
+      .filter((g) => g.nama !== SUPERADMIN_NAMA);
     setGuruList(data);
     setLoading(false);
   }
@@ -36,6 +38,10 @@ export default function GuruPage() {
   async function handleTambahGuru(e: React.FormEvent) {
     e.preventDefault();
     if (!nama || !password) return;
+    if (nama.trim() === SUPERADMIN_NAMA) {
+      alert(`Nama "${SUPERADMIN_NAMA}" sudah dipakai akun superadmin.`);
+      return;
+    }
 
     if (editId) {
       // update

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { SUPERADMIN_NAMA } from "@/lib/superadmin";
 
 
 export default function DashboardPage() {
@@ -45,7 +46,7 @@ export default function DashboardPage() {
     const isSuper =
       role === "superadmin" ||
       localStorage.getItem("isSuperAdmin") === "true" ||
-      localStorage.getItem("namaGuru") === "superadmin";
+      localStorage.getItem("namaGuru") === SUPERADMIN_NAMA;
     setIsSuperAdmin(Boolean(isSuper));
     
   }, []);

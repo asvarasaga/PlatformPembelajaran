@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { collection, doc, getDocs, query, updateDoc, where } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
-import { collection, query, where, getDocs } from "firebase/firestore";
 
 export default function AdminPengaturanPage() {
   const [namaGuru, setNamaGuru] = useState("");
@@ -32,41 +31,8 @@ export default function AdminPengaturanPage() {
     return;
   }
 
-    const q = query(collection(db, "guru"), where("nama", "==", namaGuru));
-    const snap = await getDocs(q);
-    if (snap.empty) {
-  setMessage("Data guru tidak ditemukan");
-  return;
-    }
-    const guruDoc = snap.docs[0];
-if (guruDoc.data().password !== oldPassword) {
-  setMessage("Password lama salah");
-  return;
-}
-    if (!oldPassword || !newPassword || !confirmPassword) {
-      setMessage("Semua field wajib diisi");
-      return;
-    }
-
-    if (newPassword !== confirmPassword) {
-      setMessage("Password baru dan konfirmasi tidak cocok");
-      return;
-    }
-
     try {
-    // 🔹 kalau superadmin (hardcode)
-    if (namaGuru === "superadmin") {
-      const saved = localStorage.getItem("superadminPassword") || "123456";
-      if (oldPassword !== saved) {
-        setMessage("Password lama salah");
-        return;
-      }
-      localStorage.setItem("superadminPassword", newPassword);
-      setMessage("Password superadmin berhasil diganti!");
-      return;
-    }
-
-    // 🔹 untuk guru di Firestore (PAKAI QUERY HASIL)
+    // Guru dan superadmin sama-sama tersimpan di koleksi "guru"
     const q = query(collection(db, "guru"), where("nama", "==", namaGuru));
     const snap = await getDocs(q);
 
