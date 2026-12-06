@@ -36,11 +36,11 @@ export default function PengaturanMuridPage() {
             const docSnap = snapshot.docs[0]
             setDocId(docSnap.id) // ✅ simpan docId
           } else {
-            setError("Akun murid tidak ditemukan.")
+            setError("Akun siswa tidak ditemukan.")
           }
         } catch (err) {
           console.error(err)
-          setError("Gagal memuat data murid.")
+          setError("Gagal memuat data siswa.")
         }
       }
 
@@ -56,7 +56,7 @@ export default function PengaturanMuridPage() {
     setSuccess("")
 
     if (!docId) {
-      setError("Dokumen murid belum siap.")
+      setError("Dokumen siswa belum siap.")
       return
     }
 
@@ -66,7 +66,7 @@ export default function PengaturanMuridPage() {
       const snapshot = await getDocs(q)
 
       if (snapshot.empty) {
-        setError("Akun murid tidak ditemukan.")
+        setError("Akun siswa tidak ditemukan.")
         return
       }
 

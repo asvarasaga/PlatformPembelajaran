@@ -32,6 +32,7 @@ export default function MuridTugasPage() {
   // 🔹 simpan jawaban siswa (idTugas -> array jawaban)
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [jawabanId, setJawabanId] = useState<string | null>(null);
+  const [nilaiGuru, setNilaiGuru] = useState<number | null>(null);
 
   useEffect(() => {
     const nama = localStorage.getItem("namaSiswa") || "";
@@ -88,12 +89,14 @@ export default function MuridTugasPage() {
         });
 
         setJawabanId(docRef.id);
+        setNilaiGuru(typeof docData.nilai === "number" ? docData.nilai : null);
         setIsSubmitted(true);
       } else {
         setAnswers({
           [selected.id]: new Array(selected.questions.length).fill(""),
         });
         setJawabanId(null);
+        setNilaiGuru(null);
         setIsSubmitted(false);
       }
     } catch (err) {
@@ -179,7 +182,19 @@ export default function MuridTugasPage() {
         <div className="flex-1 min-w-0 bg-warna5 p-4 rounded-lg shadow">
           {selected ? (
             <>
-              <h2 className="text-xl font-bold mb-3">{selected.title}</h2>
+              <h2 className="text-xl font-bold mb-1">{selected.title}</h2>
+              {!isGuru && (
+                <p className="mb-3 text-sm font-semibold">
+                  Status:{" "}
+                  {jawabanId ? (
+                    <span className="text-warna2">
+                      Sudah dikirim · {nilaiGuru !== null ? `Nilai: ${nilaiGuru}` : "Belum dinilai guru"}
+                    </span>
+                  ) : (
+                    <span className="text-warna1">Belum dikirim</span>
+                  )}
+                </p>
+              )}
               <div className="space-y-5">
                 {(() => {
                   const nomor = nomorSoal(selected.questions);

@@ -28,6 +28,14 @@ export default function LatihanPage() {
   const intervalRef = useRef<NodeJS.Timeout | null>(null)
   // kode contoh (samar) ikut digulir bersama kotak ketik agar barisnya tetap sejajar
   const contohRef = useRef<HTMLPreElement | null>(null)
+  // tanda merah sesaat ketika karakter yang diketik ditolak
+  const [salahKetik, setSalahKetik] = useState(false)
+  const salahRef = useRef<NodeJS.Timeout | null>(null)
+  const tandaiSalahKetik = () => {
+    setSalahKetik(true)
+    if (salahRef.current) clearTimeout(salahRef.current)
+    salahRef.current = setTimeout(() => setSalahKetik(false), 800)
+  }
   // 🔹 Reset kode
   const resetUserCode = () => {
     setUserCode("")
@@ -316,6 +324,8 @@ const resetTimer = () => {
     const nextChar = input[input.length - 1]
     if (targetCode[nextCharIndex] === nextChar) {
       setUserCode(input)
+    } else {
+      tandaiSalahKetik()
     }
   }}
   wrap="off"
@@ -324,7 +334,9 @@ const resetTimer = () => {
     contohRef.current.scrollTop = e.currentTarget.scrollTop
     contohRef.current.scrollLeft = e.currentTarget.scrollLeft
   }}
-  className="absolute inset-0 w-full h-full p-4 bg-transparent font-mono text-sm leading-6 whitespace-pre text-foreground overflow-auto rounded-lg resize-none"
+  className={`absolute inset-0 w-full h-full p-4 bg-transparent font-mono text-sm leading-6 whitespace-pre text-foreground overflow-auto rounded-lg resize-none transition-shadow ${
+    salahKetik ? "ring-4 ring-warna6" : ""
+  }`}
   onCopy={(e) => e.preventDefault()}
   onPaste={(e) => e.preventDefault()}
   onCut={(e) => e.preventDefault()}
@@ -336,6 +348,10 @@ const resetTimer = () => {
   }}
 />
             </div>
+            {/* umpan balik salah ketik: tempat teks selalu disediakan agar tata letak tidak bergeser */}
+            <p className={`-mt-3 mb-2 h-5 text-sm font-semibold text-warna6 ${salahKetik ? "visible" : "invisible"}`} aria-live="polite">
+              Karakter belum sesuai, perhatikan contoh program.
+            </p>
 
             <div className="flex mb-4 ">
               {/* Logika tombol */}
@@ -346,7 +362,7 @@ const resetTimer = () => {
                   }}
                   className="bg-foreground text-background px-4 py-2 rounded hover:bg-warna6 hover:text-foreground"
                 >
-                  Reset Kode
+                  Ulangi Kode
                 </Button>
                 <div className="ml-4">
               { isComplete && (
@@ -357,7 +373,7 @@ const resetTimer = () => {
                     }}
                     className="bg-warna1 text-background px-4 py-2 rounded hover:bg-warna2"
                   >
-                    Copy Kode
+                    Salin Kode
                   </Button></div>
               )}
               </div>
@@ -370,7 +386,7 @@ const resetTimer = () => {
                   onClick={isComplete && !sudahSubmit ? submitLatihan : completeUserCode}
                   className="bg-warna2 text-background px-4 py-2 rounded hover:bg-warna4"
                 >
-                  {isComplete && !sudahSubmit ? "Submit Latihan" : "Selesaikan Kode"}
+                  {isComplete && !sudahSubmit ? "Kirim Latihan" : "Selesaikan Kode"}
                 </Button>
               ) : null}
             </div>

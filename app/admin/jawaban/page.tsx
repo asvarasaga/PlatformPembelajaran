@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { collection, doc, getDocs, query, updateDoc, where } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
 import { Question, nomorSoal } from "@/lib/tugas";
 import SoalView from "@/components/tugas/soal-view";
@@ -19,15 +19,40 @@ interface JawabanSiswa {
   namaSiswa: string;
   nomorSiswa: string; // masih string
   answers: Record<string, string[]>;
+  nilai?: number; // nilai dari guru (0–100), disimpan di dokumen jawaban
   createdAt?: Date;
   updatedAt?: Date;
 }
 
-export default function JawabanMuridPage() {
+export default function JawabanSiswaPage() {
   const [tugasList, setTugasList] = useState<Tugas[]>([]);
   const [selected, setSelected] = useState<Tugas | null>(null);
   const [jawabanList, setJawabanList] = useState<JawabanSiswa[]>([]);
   const [selectedJawaban, setSelectedJawaban] = useState<JawabanSiswa | null>(null);
+  const [nilai, setNilai] = useState("");
+
+  const pilihJawaban = (j: JawabanSiswa | null) => {
+    setSelectedJawaban(j);
+    setNilai(j?.nilai !== undefined ? String(j.nilai) : "");
+  };
+
+  const simpanNilai = async () => {
+    if (!selectedJawaban) return;
+    const angka = Number(nilai);
+    if (nilai.trim() === "" || !Number.isFinite(angka) || angka < 0 || angka > 100) {
+      return alert("Nilai harus berupa angka 0–100.");
+    }
+    try {
+      await updateDoc(doc(db, "jawaban", selectedJawaban.id), { nilai: angka, dinilaiAt: new Date() });
+      const baru = { ...selectedJawaban, nilai: angka };
+      setSelectedJawaban(baru);
+      setJawabanList((list) => list.map((j) => (j.id === baru.id ? baru : j)));
+      alert("Nilai berhasil disimpan!");
+    } catch (err) {
+      console.error("Gagal simpan nilai:", err);
+      alert("Terjadi kesalahan saat menyimpan nilai.");
+    }
+  };
 
   // 🔹 ambil daftar tugas
   useEffect(() => {
@@ -57,14 +82,14 @@ export default function JawabanMuridPage() {
       data.sort((a, b) => Number(a.nomorSiswa) - Number(b.nomorSiswa));
 
       setJawabanList(data);
-      setSelectedJawaban(null);
+      pilihJawaban(null);
     };
     fetchJawaban();
   }, [selected]);
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Jawaban Murid</h1>
+      <h1 className="text-2xl font-bold mb-4">Jawaban Siswa</h1>
 
       <div className="flex gap-6">
         {/* Sidebar daftar tugas */}
@@ -103,12 +128,15 @@ export default function JawabanMuridPage() {
                   {jawabanList.map((j) => (
                     <li
                       key={j.id}
-                      className="p-3 bg-warna1 rounded cursor-pointer hover:bg-warna2"
-                      onClick={() => setSelectedJawaban(j)}
+                      className="flex items-center justify-between p-3 bg-warna1 rounded cursor-pointer hover:bg-warna2"
+                      onClick={() => pilihJawaban(j)}
                     >
                       <p className="font-semibold">
                         {j.namaSiswa} ({j.nomorSiswa})
                       </p>
+                      <span className="rounded bg-background px-2 py-0.5 text-sm font-semibold text-warna4">
+                        {j.nilai !== undefined ? `Nilai: ${j.nilai}` : "Belum dinilai"}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -116,7 +144,7 @@ export default function JawabanMuridPage() {
                 <div>
                   <Button
                     className="mb-4 bg-warna6 text-white"
-                    onClick={() => setSelectedJawaban(null)}
+                    onClick={() => pilihJawaban(null)}
                   >
                     ← Kembali
                   </Button>
@@ -140,6 +168,27 @@ export default function JawabanMuridPage() {
                         </div>
                       ));
                     })()}
+                  </div>
+
+                  {/* nilai guru disimpan bersama jawaban siswa */}
+                  <div className="mt-6 flex flex-wrap items-end gap-3 rounded-lg border-2 border-warna2 bg-background p-4">
+                    <label className="flex flex-col text-sm font-semibold">
+                      Nilai (0–100)
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        value={nilai}
+                        onChange={(e) => setNilai(e.target.value)}
+                        className="mt-1 w-32 rounded border p-2 text-lg"
+                      />
+                    </label>
+                    <Button onClick={simpanNilai} className="bg-warna1 text-background">
+                      Simpan Nilai
+                    </Button>
+                    <span className="text-sm text-muted-foreground">
+                      {selectedJawaban.nilai !== undefined ? `Tersimpan: ${selectedJawaban.nilai}` : "Belum dinilai"}
+                    </span>
                   </div>
                 </div>
               )}

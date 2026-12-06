@@ -89,7 +89,7 @@ export default function DashboardPage() {
               className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
             >
             
-              Kelola Murid
+              Kelola Siswa
             </Link>
             
             <Link
@@ -113,7 +113,7 @@ export default function DashboardPage() {
               className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
             >
             
-              Ke dashboard murid
+              Ke dashboard siswa
             </Link>
             
             <Link

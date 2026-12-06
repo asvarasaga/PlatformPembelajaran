@@ -122,13 +122,13 @@ export default function AdminMuridPage() {
       resetForm();
     } catch (error) {
       console.error("Gagal menyimpan murid:", error);
-      alert("Gagal menyimpan murid, lihat console untuk detail.");
+      alert("Gagal menyimpan siswa, lihat console untuk detail.");
     }
   };
 
   const handleDelete = async (id: string) => {
   if (!id) return;
-  if (!confirm("Yakin ingin menghapus murid ini beserta semua data latihannya?")) return;
+  if (!confirm("Yakin ingin menghapus siswa ini beserta semua data latihannya?")) return;
 
   try {
     // 🔹 ambil nama murid dulu
@@ -173,7 +173,7 @@ export default function AdminMuridPage() {
 
   } catch (error) {
     console.error("Gagal hapus murid dan data terkait:", error);
-    alert("Terjadi error saat hapus murid, cek console.");
+    alert("Terjadi error saat hapus siswa, cek console.");
   }
 };
 
@@ -187,7 +187,7 @@ export default function AdminMuridPage() {
     <div className="flex h-screen bg-warna3 p-6 gap-6">
       {/* List */}
       <div className="w-72 bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
-        <h1 className="text-2xl font-bold mb-4">Daftar Murid</h1>
+        <h1 className="text-2xl font-bold mb-4">Daftar Siswa</h1>
         <ul className="space-y-3">
           {students.map((item) => (
             <li
@@ -225,13 +225,13 @@ export default function AdminMuridPage() {
       {/* Form */}
       <div className="flex-1 bg-warna5 p-6 rounded-xl shadow-lg overflow-y-auto">
         <h2 className="text-2xl font-bold mb-4">
-          {editId !== null ? "Edit Murid" : "Tambah Murid"}
+          {editId !== null ? "Edit Siswa" : "Tambah Siswa"}
         </h2>
 
         <form onSubmit={addStudent} className="flex flex-col gap-3 mb-6 w-full">
           <input
             type="text"
-            placeholder="Nama Murid"
+            placeholder="Nama Siswa"
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="border p-2 rounded bg-background shadow"
@@ -246,7 +246,7 @@ export default function AdminMuridPage() {
 
           <div className="flex gap-3">
             <Button type="submit" className="bg-warna6 hover:bg-warna1 shadow">
-              {editId !== null ? "Simpan Perubahan" : "Tambah Murid"}
+              {editId !== null ? "Simpan Perubahan" : "Tambah Siswa"}
             </Button>
             {editId !== null && (
               <Button

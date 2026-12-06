@@ -110,7 +110,7 @@ export default function GuruLatihanPage() {
                   </ul>
                 ) : (
                   <p className="text-muted-foreground mb-4">
-                    Belum ada murid yang menyelesaikan.
+                    Belum ada siswa yang menyelesaikan.
                   </p>
                 )}
                 </div>
@@ -138,7 +138,7 @@ export default function GuruLatihanPage() {
             )}
           </>
         ) : (
-          <p>Pilih salah satu latihan untuk melihat progress murid.</p>
+          <p>Pilih salah satu latihan untuk melihat progress siswa.</p>
         )}
       </main>
     </div>
