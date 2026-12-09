@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
-import { collection, doc, getDocs, query, updateDoc, where } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDocs, query, updateDoc, where } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
-import { Question, nomorSoal } from "@/lib/tugas";
+import { Question, nomorSoal, soalKosong } from "@/lib/tugas";
 import SoalView from "@/components/tugas/soal-view";
 
 interface Tugas {
@@ -51,6 +51,27 @@ export default function JawabanSiswaPage() {
     } catch (err) {
       console.error("Gagal simpan nilai:", err);
       alert("Terjadi kesalahan saat menyimpan nilai.");
+    }
+  };
+
+  // Hapus kiriman agar status siswa kembali "Belum dikirim" dan siswa dapat mengisi ulang
+  // (misalnya lembar terkirim kosong atau salah tugas).
+  const kembalikanKeSiswa = async () => {
+    if (!selectedJawaban) return;
+    if (
+      !confirm(
+        `Kembalikan tugas ke ${selectedJawaban.namaSiswa}? Jawaban dan nilai yang tersimpan akan dihapus, dan siswa harus mengisi serta mengirim ulang.`
+      )
+    )
+      return;
+    try {
+      await deleteDoc(doc(db, "jawaban", selectedJawaban.id));
+      setJawabanList((list) => list.filter((j) => j.id !== selectedJawaban.id));
+      pilihJawaban(null);
+      alert("Tugas dikembalikan. Status siswa kembali menjadi Belum dikirim.");
+    } catch (err) {
+      console.error("Gagal mengembalikan tugas:", err);
+      alert("Terjadi kesalahan saat mengembalikan tugas.");
     }
   };
 
@@ -134,8 +155,27 @@ export default function JawabanSiswaPage() {
                       <p className="font-semibold">
                         {j.namaSiswa} ({j.nomorSiswa})
                       </p>
-                      <span className="rounded bg-background px-2 py-0.5 text-sm font-semibold text-warna4">
-                        {j.nilai !== undefined ? `Nilai: ${j.nilai}` : "Belum dinilai"}
+                      <span className="flex flex-wrap justify-end gap-2">
+                        {(() => {
+                          const kosong = soalKosong(selected.questions, j.answers?.[selected.id]);
+                          const total = nomorSoal(selected.questions).filter((n) => n !== null).length;
+                          if (kosong.length === total)
+                            return (
+                              <span className="rounded bg-warna6 px-2 py-0.5 text-sm font-semibold text-background">
+                                Lembar kosong
+                              </span>
+                            );
+                          if (kosong.length > 0)
+                            return (
+                              <span className="rounded bg-background px-2 py-0.5 text-sm font-semibold text-warna6">
+                                {kosong.length} soal belum diisi
+                              </span>
+                            );
+                          return null;
+                        })()}
+                        <span className="rounded bg-background px-2 py-0.5 text-sm font-semibold text-warna4">
+                          {j.nilai !== undefined ? `Nilai: ${j.nilai}` : "Belum dinilai"}
+                        </span>
                       </span>
                     </li>
                   ))}
@@ -189,6 +229,15 @@ export default function JawabanSiswaPage() {
                     <span className="text-sm text-muted-foreground">
                       {selectedJawaban.nilai !== undefined ? `Tersimpan: ${selectedJawaban.nilai}` : "Belum dinilai"}
                     </span>
+                  </div>
+
+                  <div className="mt-4 rounded-lg border-2 border-warna6 bg-background p-4">
+                    <p className="mb-2 text-sm">
+                      Lembar kosong atau salah kirim? Kembalikan tugas agar siswa dapat mengisi dan mengirim ulang.
+                    </p>
+                    <Button onClick={kembalikanKeSiswa} className="bg-warna6 text-background hover:bg-warna7">
+                      Kembalikan ke Siswa
+                    </Button>
                   </div>
                 </div>
               )}

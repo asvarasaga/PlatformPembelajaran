@@ -88,3 +88,24 @@ export function bersihkan(q: Question): Question {
   if (jenis !== "isian" && jenis !== "pilihan") out.answer = "";
   return out;
 }
+
+// Apakah soal sudah dijawab siswa (dipakai untuk menolak lembar kosong)
+export function terisi(q: Question, jawaban: string | undefined): boolean {
+  const jenis = jenisOf(q);
+  if (jenis === "petunjuk") return true;
+  if (jenis === "tabel") {
+    const grid = bacaTabel(q, jawaban);
+    return (q.rows || []).some((r, i) => r.cells.some((sel, j) => !sel.trim() && grid[i][j].trim()));
+  }
+  if (jenis === "centang") {
+    const v = bacaCentang(q, jawaban);
+    return v.c.some(Boolean) || v.n.some((n) => n.trim() !== "");
+  }
+  return (jawaban || "").trim() !== "";
+}
+
+// Nomor soal yang belum dijawab
+export function soalKosong(questions: Question[], jawaban: string[] = []): number[] {
+  const nomor = nomorSoal(questions);
+  return questions.flatMap((q, i) => (nomor[i] !== null && !terisi(q, jawaban[i]) ? [nomor[i] as number] : []));
+}

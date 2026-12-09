@@ -1,5 +1,6 @@
 "use client";
 
+import DaftarLipat from "@/components/daftar-lipat";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
 import {
@@ -13,7 +14,7 @@ import {
   orderBy,
 } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
-import { Question, nomorSoal } from "@/lib/tugas";
+import { Question, nomorSoal, soalKosong } from "@/lib/tugas";
 import SoalView from "@/components/tugas/soal-view";
 
 interface Tugas {
@@ -33,6 +34,8 @@ export default function MuridTugasPage() {
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [jawabanId, setJawabanId] = useState<string | null>(null);
   const [nilaiGuru, setNilaiGuru] = useState<number | null>(null);
+  const [menyimpan, setMenyimpan] = useState(false);
+  const [pesan, setPesan] = useState<{ jenis: "ok" | "galat"; teks: string } | null>(null);
 
   useEffect(() => {
     const nama = localStorage.getItem("namaSiswa") || "";
@@ -67,8 +70,10 @@ export default function MuridTugasPage() {
 
   // 🔹 Cek apakah siswa sudah pernah mengisi jawaban
   useEffect(() => {
+  let batal = false;
   const fetchJawabanSiswa = async () => {
     if (!selected || !namaSiswa || !nomorSiswa) return;
+    setPesan(null);
 
     try {
       const q = query(
@@ -78,6 +83,7 @@ export default function MuridTugasPage() {
         where("nomorSiswa", "==", nomorSiswa)
       );
       const snap = await getDocs(q);
+      if (batal) return;
 
       if (!snap.empty) {
         const docRef = snap.docs[0];
@@ -105,6 +111,9 @@ export default function MuridTugasPage() {
   };
 
   fetchJawabanSiswa();
+  return () => {
+    batal = true;
+  };
 }, [selected, namaSiswa, nomorSiswa]);
 
 
@@ -119,43 +128,82 @@ export default function MuridTugasPage() {
   };
 
   // 🔹 Submit jawaban ke Firestore
+  // Lembar kosong ditolak; isi jawaban, identitas, dan status ditulis dalam satu operasi,
+  // dan status "Sudah dikirim" baru tampil setelah penulisan berhasil.
   const handleSubmit = async () => {
-    if (!selected) return;
+    if (!selected || menyimpan) return;
+    if (!namaSiswa || !nomorSiswa) {
+      setPesan({ jenis: "galat", teks: "Identitas siswa tidak ditemukan. Silakan login ulang." });
+      return;
+    }
+
+    const isian = answers[selected.id] || [];
+    const kosong = soalKosong(selected.questions, isian);
+    const total = nomorSoal(selected.questions).filter((n) => n !== null).length;
+    if (total > 0 && kosong.length === total) {
+      setPesan({ jenis: "galat", teks: "Lembar tugas masih kosong. Isi jawaban terlebih dahulu sebelum mengirim." });
+      return;
+    }
+    if (
+      kosong.length > 0 &&
+      !confirm(`Soal nomor ${kosong.join(", ")} belum diisi. Tetap kirim jawaban?`)
+    )
+      return;
+
+    setMenyimpan(true);
+    setPesan(null);
+    const data = {
+      tugasId: selected.id,
+      namaSiswa,
+      nomorSiswa,
+      answers: { [selected.id]: isian },
+      status: "terkumpul",
+      updatedAt: new Date(),
+    };
 
     try {
-      if (jawabanId) {
-        // update dokumen lama
-        await updateDoc(doc(db, "jawaban", jawabanId), {
-          answers,
-          updatedAt: new Date(),
-        });
-      } else {
-        // buat dokumen baru
-        const ref = await addDoc(collection(db, "jawaban"), {
-          tugasId: selected.id,
-          namaSiswa,
-          nomorSiswa,
-          answers,
-          createdAt: new Date(),
-        });
-        setJawabanId(ref.id);
+      let id = jawabanId;
+      if (!id) {
+        // cek lagi agar tidak terbentuk dua dokumen untuk tugas yang sama
+        const ada = await getDocs(
+          query(
+            collection(db, "jawaban"),
+            where("tugasId", "==", selected.id),
+            where("namaSiswa", "==", namaSiswa),
+            where("nomorSiswa", "==", nomorSiswa)
+          )
+        );
+        if (!ada.empty) id = ada.docs[0].id;
       }
 
-      alert("Jawaban berhasil disimpan!");
+      if (id) {
+        await updateDoc(doc(db, "jawaban", id), data);
+      } else {
+        const ref = await addDoc(collection(db, "jawaban"), { ...data, createdAt: new Date() });
+        id = ref.id;
+      }
+
+      setJawabanId(id);
       setIsSubmitted(true);
+      setPesan({ jenis: "ok", teks: "Jawaban berhasil dikirim." });
     } catch (err) {
       console.error("Gagal simpan jawaban:", err);
-      alert("Terjadi kesalahan saat menyimpan jawaban.");
+      setPesan({
+        jenis: "galat",
+        teks: "Jawaban gagal dikirim. Periksa koneksi internet lalu tekan Kirim Jawaban lagi.",
+      });
+    } finally {
+      setMenyimpan(false);
     }
   };
 
   return (
-    <div className="p-6">
+    <div className="p-4 md:p-6">
       <div className="flex flex-col md:flex-row gap-6">
         {/* Sidebar daftar tugas */}
         <div className="w-full md:w-64 shrink-0 bg-warna5 p-4 rounded-lg shadow">
+          <DaftarLipat judul="Daftar Tugas" terpilih={selected?.title}>
           <ul className="space-y-2">
-            <h1 className="text-2xl font-bold mb-4">Daftar Tugas</h1>
             {tugasList.length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 Belum ada tugas. Silakan hubungi guru.
@@ -176,6 +224,7 @@ export default function MuridTugasPage() {
               ))
             )}
           </ul>
+          </DaftarLipat>
         </div>
 
         {/* Detail tugas */}
@@ -222,13 +271,24 @@ export default function MuridTugasPage() {
             ) : (
               <Button
                 onClick={handleSubmit}
-                className="mt-4 bg-warna6 text-background hover:bg-warna1"
+                disabled={menyimpan}
+                className="mt-4 bg-warna6 text-background hover:bg-warna1 disabled:opacity-60"
               >
-                Kirim Jawaban
+                {menyimpan ? "Mengirim..." : "Kirim Jawaban"}
               </Button>
             )
           )}
 
+              {pesan && (
+                <p
+                  role="status"
+                  className={`mt-3 rounded p-2 text-sm font-semibold ${
+                    pesan.jenis === "ok" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+                  }`}
+                >
+                  {pesan.teks}
+                </p>
+              )}
             </>
           ) : (
             <p>Pilih salah satu tugas untuk melihat pertanyaan.</p>

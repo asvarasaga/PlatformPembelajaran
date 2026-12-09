@@ -1,4 +1,5 @@
 "use client";
+import DaftarLipat from "@/components/daftar-lipat";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import Head from "next/head";
@@ -40,8 +41,8 @@ export default function TheoryPage() {
       {/* Main Content */}
       <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
         {/* Sidebar */}
-        <aside className="w-auto md:w-72 shrink-0 max-h-72 md:max-h-none bg-warna5 p-4 m-4 rounded-xl shadow-lg overflow-y-auto">
-          <h2 className="text-2xl font-bold mb-4">Daftar Topik</h2>
+        <aside className="w-auto md:w-72 shrink-0 max-h-[75vh] md:max-h-none bg-warna5 p-4 m-4 rounded-xl shadow-lg overflow-y-auto">
+          <DaftarLipat judul="Daftar Topik" terpilih={String(currentTopic?.title || "").split("|")[0]}>
           {topics.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               Belum ada topik. Silakan hubungi guru.
@@ -112,6 +113,7 @@ export default function TheoryPage() {
               </div>
             ))
           )}
+          </DaftarLipat>
         </aside>
 
         {/* Content */}

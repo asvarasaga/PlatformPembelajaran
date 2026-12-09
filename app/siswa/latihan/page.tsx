@@ -1,4 +1,5 @@
 "use client"
+import DaftarLipat from "@/components/daftar-lipat";
 import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { db } from "@/lib/firebase"
@@ -195,17 +196,17 @@ const resetTimer = () => {
       })
 
       setSelesaiList((prev) => [...prev, currentLatihan.id]) // ✅ tandai latihan selesai
-      alert("Jawaban berhasil disubmit!")
+      alert("Latihan berhasil dikirim!")
     } catch (err) {
       console.error("Gagal submit jawaban:", err)
-      alert("Terjadi kesalahan saat submit.")
+      alert("Latihan gagal dikirim. Periksa koneksi internet lalu coba lagi.")
     }
   }
   return (
     <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-warna3">
       {/* Sidebar */}
-      <aside className="w-auto md:w-72 shrink-0 max-h-72 md:max-h-none bg-warna5 p-4 m-4 rounded-xl shadow overflow-y-auto">
-        <h2 className="text-2xl font-bold mb-4">Daftar Latihan</h2>
+      <aside className="w-auto md:w-72 shrink-0 max-h-[75vh] md:max-h-none bg-warna5 p-4 m-4 rounded-xl shadow overflow-y-auto">
+        <DaftarLipat judul="Daftar Latihan" terpilih={String(currentLatihan?.title || "").split("|")[0]}>
         {latihanList.length === 0 ? (
           <p>Belum ada latihan. Silakan hubungi guru.</p>
         ) : (
@@ -280,6 +281,7 @@ const resetTimer = () => {
             </div>
           ))
         )}
+        </DaftarLipat>
       </aside>
 
       {/* Content */}
@@ -294,6 +296,22 @@ const resetTimer = () => {
                 </Button>
               )}
             </div>
+            {!isGuru && (
+              <p className="mb-2 text-sm font-semibold" aria-live="polite">
+                Status:{" "}
+                {sudahSubmit ? (
+                  <span className="rounded bg-green-100 px-2 py-0.5 text-green-800">Sudah dikirim</span>
+                ) : isComplete ? (
+                  <span className="rounded bg-yellow-100 px-2 py-0.5 text-yellow-800">
+                    Kode lengkap, tekan Kirim Latihan
+                  </span>
+                ) : (
+                  <span className="rounded bg-background px-2 py-0.5">
+                    Belum selesai ({currentLatihan.code ? Math.floor((userCode.length / currentLatihan.code.length) * 100) : 0}%)
+                  </span>
+                )}
+              </p>
+            )}
             <div className="flex flex-wrap justify-between gap-2 text-muted-foreground mb-1">
               <p>{currentLatihan.desc}</p>
               <div className="text-lg font-mono p-2 rounded">
@@ -301,7 +319,7 @@ const resetTimer = () => {
               </div>
             </div>
             
-            <div className="relative w-full h-64 mb-4">
+            <div className="relative w-full h-[45dvh] min-h-56 md:h-64 mb-4">
               <pre ref={contohRef} className="absolute inset-0 bg-black text-muted-foreground p-4 rounded-lg overflow-hidden whitespace-pre opacity-40 pointer-events-none font-mono text-sm leading-6">
                 {currentLatihan.code}
               </pre>
@@ -309,25 +327,37 @@ const resetTimer = () => {
               <textarea
   value={userCode}
   onChange={(e) => {
+    // Bagian awal yang sama dengan contoh program saja yang diterima.
+    // Cara ini juga bekerja di keyboard HP, yang sering mengirim satu kata sekaligus
+    // atau mengganti kata (bukan satu huruf di akhir seperti keyboard laptop).
     const input = e.target.value
-    const nextCharIndex = userCode.length
-    const targetCode = currentLatihan.code
+    const targetCode: string = currentLatihan.code
 
     // 🔹 mulai timer kalau belum jalan
     if (!isRunning) startTimer()
 
-    if (input.length < userCode.length) {
-      setUserCode(input)
-      return
-    }
+    let n = 0
+    while (n < input.length && n < targetCode.length && input[n] === targetCode[n]) n++
+    // tambahan teks yang terlalu panjang sekaligus dianggap tempel, bukan mengetik
+    const next = n - userCode.length > 20 ? userCode : targetCode.slice(0, n)
 
-    const nextChar = input[input.length - 1]
-    if (targetCode[nextCharIndex] === nextChar) {
-      setUserCode(input)
-    } else {
-      tandaiSalahKetik()
-    }
+    if (next.length < input.length) tandaiSalahKetik()
+    setUserCode(next)
   }}
+  onBeforeInput={(e) => {
+    const jenis = (e.nativeEvent as InputEvent).inputType
+    if (jenis === "insertFromPaste" || jenis === "insertFromDrop") e.preventDefault()
+  }}
+  onDrop={(e) => e.preventDefault()}
+  onFocus={(e) => {
+    const el = e.currentTarget
+    // di HP, geser kotak ketik agar tidak tertutup keyboard
+    setTimeout(() => el.scrollIntoView({ block: "center", behavior: "smooth" }), 300)
+  }}
+  autoComplete="off"
+  autoCorrect="off"
+  autoCapitalize="off"
+  spellCheck={false}
   wrap="off"
   onScroll={(e) => {
     if (!contohRef.current) return

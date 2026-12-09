@@ -39,8 +39,9 @@
       "judul": "Mengenal dashboard siswa",
       "gambar": "Dashboard siswa",
       "langkah": [
-        "Bagian tengah menampilkan jumlah topik teori, latihan praktik, dan lembar tugas yang tersedia.",
-        "Menu di sebelah kiri: Lihat Teori, Latihan Praktik, Lembar Tugas, dan Pengaturan."
+        "Bagian tengah menampilkan jumlah topik teori, latihan praktik, dan lembar tugas yang tersedia, serta petunjuk singkat Cara memulai.",
+        "Menu di sebelah kiri: Lihat Teori, Latihan Praktik, Lembar Tugas, dan Pengaturan.",
+        "Pada ponsel, menu kiri tampil sebagai lajur ikon dengan tulisan kecil. Tekan tombol ☰ untuk membuka menu lengkap, dan ✕ untuk menutupnya."
       ]
     },
     {
@@ -48,7 +49,7 @@
       "gambar": "Halaman Teori",
       "langkah": [
         "Klik Lihat Teori pada dashboard.",
-        "Pilih topik pada Daftar Topik di sebelah kiri. Modul I–VI berisi materi pendukung Jobsheet 1–6.",
+        "Pilih topik pada Daftar Topik di sebelah kiri. Modul I–VI berisi materi pendukung Jobsheet 1–6. Pada ponsel, tekan tombol Pilih di atas materi untuk membuka Daftar Topik.",
         "Baca materi beserta tabel, contoh program, dan gambar yang menyertainya."
       ]
     },
@@ -56,11 +57,12 @@
       "judul": "Mengerjakan latihan terkunci",
       "gambar": "Halaman Latihan Praktik saat mengetik kode",
       "langkah": [
-        "Klik Latihan Praktik pada dashboard, lalu pilih latihan pada Daftar Latihan.",
+        "Klik Latihan Praktik pada dashboard, lalu pilih latihan pada Daftar Latihan (pada ponsel, tekan tombol Pilih).",
         "Contoh program tampil samar di dalam kotak kode sebagai panduan.",
         "Ketik ulang contoh program huruf demi huruf. Hanya karakter yang benar yang diterima; jika salah ketik, huruf tidak muncul, kotak kode bergaris merah sesaat, dan muncul tulisan Karakter belum sesuai.",
         "Salin dan tempel (copy-paste) tidak dapat digunakan, jadi Anda harus mengetik sendiri.",
         "Timer berjalan otomatis sejak Anda mulai mengetik dan berhenti ketika kode selesai.",
+        "Status di atas kotak kode menunjukkan Belum selesai (beserta persentase kode yang sudah diketik), Kode lengkap, atau Sudah dikirim.",
         "Klik Ulangi Kode jika ingin mengulang dari awal.",
         "Setelah kode lengkap, klik Kirim Latihan. Latihan yang sudah dikirim diberi tanda ✅ Selesai.",
         "Klik Salin Kode untuk menyalin kode yang sudah selesai ke Arduino IDE, lalu unggah ke ESP32 sesuai jobsheet."
@@ -71,10 +73,11 @@
       "judul": "Mengerjakan lembar tugas",
       "gambar": "Halaman Lembar Tugas",
       "langkah": [
-        "Klik Lembar Tugas pada dashboard, lalu pilih tugas pada Daftar Tugas.",
+        "Klik Lembar Tugas pada dashboard, lalu pilih tugas pada Daftar Tugas (pada ponsel, tekan tombol Pilih).",
         "Baca petunjuk setiap bagian (kotak berwarna) beserta contoh program atau gambar bila ada.",
         "Jawab setiap soal sesuai bentuknya: tulis jawaban pada kolom isian, pilih satu jawaban pada pilihan ganda, isi sel kosong pada tabel, atau beri tanda ✓ dan catatan pada daftar periksa.",
-        "Klik Kirim Jawaban.",
+        "Klik Kirim Jawaban. Lembar yang masih kosong tidak dapat dikirim. Jika masih ada soal yang belum diisi, website menampilkan nomor soalnya dan meminta konfirmasi sebelum mengirim.",
+        "Tunggu sampai muncul pesan Jawaban berhasil dikirim dan status berubah menjadi Sudah dikirim sebelum menutup halaman.",
         "Untuk mengubah jawaban yang sudah dikirim, klik Edit Jawaban, perbaiki jawaban, lalu kirim kembali.",
         "Status di bawah judul tugas menunjukkan apakah jawaban sudah dikirim dan nilai dari guru bila sudah dinilai."
       ]
@@ -87,6 +90,20 @@
         "Isi Password Lama, Password Baru, dan Konfirmasi Password Baru.",
         "Klik Simpan Perubahan."
       ]
+    },
+    {
+      "judul": "Mengatasi kendala",
+      "gambar": "",
+      "langkah": [
+        "Tidak bisa login: pastikan nama yang dipilih benar dan password diketik tepat (password awal adalah nomor absen). Jika muncul tulisan Password salah dan Anda lupa password, minta guru menekan Reset Password pada Kelola Siswa; password kembali menjadi nomor absen.",
+        "Daftar nama atau isi halaman tidak muncul: periksa koneksi internet, lalu muat ulang halaman. Jika masih kosong, coba peramban lain (Google Chrome atau Microsoft Edge).",
+        "Karakter tidak muncul saat latihan: samakan persis dengan contoh samar, termasuk huruf besar/kecil, spasi, dan tanda baca. Kotak bergaris merah dan tulisan Karakter belum sesuai menandakan karakter yang diketik salah.",
+        "Salin dan tempel tidak bisa saat latihan: fitur ini memang dinonaktifkan; ketik ulang contoh program.",
+        "Halaman latihan lambat atau macet: muat ulang halaman, periksa koneksi, lalu ulangi latihan. Latihan dianggap selesai jika sudah dikirim dan bertanda ✅ Selesai.",
+        "Jawaban tugas tidak terkirim: isi minimal satu soal (lembar kosong ditolak), periksa koneksi, lalu tekan Kirim Jawaban lagi. Pesan merah menjelaskan penyebab kegagalan.",
+        "Status tugas masih Belum dikirim: buka lagi Lembar Tugas, pilih tugasnya, dan periksa statusnya. Jika jawaban terlanjur terkirim kosong atau salah, minta guru mengembalikan tugas agar dapat dikirim ulang."
+      ],
+      "catatan": "Jika kendala tetap terjadi, laporkan ke guru beserta nama halaman dan tulisan yang muncul di layar."
     }
   ],
   "guru": [
@@ -105,7 +122,8 @@
       "langkah": [
         "Bagian tengah menampilkan jumlah topik teori, latihan, lembar tugas, dan siswa.",
         "Menu di sebelah kiri: Kelola Teori, Kelola Praktik, Kelola Tugas, Kelola Siswa, Pengumpulan Tugas, Progress Latihan, Ke dashboard siswa, dan Pengaturan.",
-        "Menu Kelola akun Guru hanya tampil untuk akun superadmin."
+        "Menu Kelola akun Guru hanya tampil untuk akun superadmin.",
+        "Pada ponsel, menu kiri tampil sebagai lajur ikon dengan tulisan kecil. Tekan tombol ☰ untuk membuka menu lengkap."
       ]
     },
     {
@@ -153,7 +171,8 @@
         "Klik Kelola Siswa.",
         "Isi Nama Siswa dan Nomor Absen / Nomor Siswa, lalu klik Tambah Siswa.",
         "Password awal siswa sama dengan nomor absennya. Sampaikan kepada siswa agar segera menggantinya.",
-        "Klik nama siswa untuk mengubah data, atau klik Hapus untuk menghapus akun."
+        "Klik nama siswa untuk mengubah data, atau klik Hapus untuk menghapus akun.",
+        "Klik Reset Password pada kartu siswa jika siswa lupa password; password kembali menjadi nomor absen."
       ]
     },
     {
@@ -162,9 +181,11 @@
       "langkah": [
         "Klik Pengumpulan Tugas, lalu pilih tugas.",
         "Klik nama siswa untuk melihat jawabannya.",
+        "Pada daftar siswa, tanda Lembar kosong atau X soal belum diisi menunjukkan jawaban yang belum lengkap.",
         "Jawaban isian dan pilihan ganda yang sesuai kunci diberi bingkai hijau, yang tidak sesuai diberi bingkai merah. Tabel, daftar periksa, dan uraian tanpa kunci diperiksa langsung oleh guru.",
         "Isi kolom Nilai (0–100) di bagian bawah jawaban, lalu klik Simpan Nilai. Daftar siswa menampilkan nilai atau tulisan Belum dinilai.",
-        "Klik ← Kembali untuk kembali ke daftar siswa."
+        "Klik ← Kembali untuk kembali ke daftar siswa.",
+        "Jika lembar terkirim kosong atau salah, klik Kembalikan ke Siswa. Jawaban dan nilai dihapus, status siswa kembali menjadi Belum dikirim, dan siswa dapat mengisi ulang."
       ]
     },
     {
@@ -181,6 +202,16 @@
       "langkah": [
         "Klik Pengaturan untuk mengganti password: isi Password Lama, Password Baru, dan Konfirmasi Password Baru, lalu klik Simpan Perubahan.",
         "Superadmin dapat menambah akun guru melalui Kelola akun Guru dengan mengisi Nama Guru dan Password."
+      ]
+    },
+    {
+      "judul": "Mengatasi kendala",
+      "gambar": "",
+      "langkah": [
+        "Siswa lupa password: buka Kelola Siswa, lalu klik Reset Password pada siswa tersebut. Password kembali menjadi nomor absen, dan siswa sebaiknya segera menggantinya melalui Pengaturan.",
+        "Siswa mengirim lembar kosong atau salah tugas: buka Pengumpulan Tugas, pilih tugas dan siswa, lalu klik Kembalikan ke Siswa.",
+        "Data tidak muncul pada halaman guru: periksa koneksi internet dan muat ulang halaman.",
+        "Progress latihan siswa tidak muncul: pastikan siswa sudah menekan Kirim Latihan setelah kode lengkap; latihan yang belum dikirim tidak tercatat."
       ]
     }
   ]

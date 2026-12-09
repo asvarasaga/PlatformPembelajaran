@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import MenuSamping from "@/components/menu-samping";
 import { BookOpen, Code, ClipboardList, Settings } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -94,6 +95,23 @@ export default function DashboardSiswaPage() {
               <p className="text-2xl font-bold">{tugasCount}</p>
             </CardContent>
           </Card>
+        </div>
+
+        {/* petunjuk singkat bagi siswa */}
+        <div className="mt-6 rounded-xl bg-background p-4 md:p-6 shadow-lg">
+          <h2 className="text-lg font-bold mb-2">Cara memulai</h2>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>Baca materi pada <b>Lihat Teori</b> (Modul I–VI mendukung Jobsheet 1–6).</li>
+            <li>Ketik ulang contoh program pada <b>Latihan Praktik</b>, lalu tekan <b>Kirim Latihan</b>.</li>
+            <li>Kerjakan <b>Lembar Tugas</b> sesuai jobsheet, lalu tekan <b>Kirim Jawaban</b>.</li>
+          </ol>
+          <p className="mt-3 text-sm">
+            Butuh bantuan? Buka{" "}
+            <Link href="/panduan" className="font-semibold text-warna1 underline">
+              Panduan
+            </Link>{" "}
+            (juga ada tombolnya di bagian atas halaman), termasuk bagian Mengatasi Kendala.
+          </p>
         </div>
       </main>
     </div>

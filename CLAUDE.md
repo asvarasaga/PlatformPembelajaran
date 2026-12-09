@@ -34,3 +34,9 @@ It does **not** lock the order of exercises — any exercise can be opened from 
 - User guide: `/panduan` page (`app/panduan/page.tsx`) reads its text from `lib/panduan.json`. The Word book `D:\skripsi\BUKU_PANDUAN_PENGGUNAAN_WEBSITE.docx` was generated from the same JSON, so update the JSON first when the guide changes.
 - Official thesis title: "Pengembangan Media Pembelajaran Berbasis Website dengan Sistem Latihan Terkunci untuk Praktik Pemrograman Sistem Embedded di SMK Negeri 3 Yogyakarta". Author Maulana Rizal Ramadhan, NIM 21518241051.
 - Professor's feedback done: Home button moved away from Logout, Back button ("← Kembali") added in `components/ui/header.tsx`; Home goes to `/`.
+- Media expert 2 (Ariadie) revisions done 9 Dec 2026 (`Catatan_Perbaikan_Program_Maulana.docx`, not in git):
+  - **Tugas:** an empty sheet can't be sent (`soalKosong` in `lib/tugas.ts`). Guru sees "Lembar kosong" and has a "Kembalikan ke Siswa" button.
+  - **Latihan:** typing accepts the longest matching prefix, so phone keyboards work.
+  - **Phones:** dashboard menu is an icon rail (`components/menu-samping.tsx`). The Teori/Latihan/Tugas lists fold (`components/daftar-lipat.tsx`).
+  - **Other:** Reset Password in Kelola Siswa, `app/not-found.tsx`, and "Mengatasi kendala" in `lib/panduan.json`.
+  - **Data:** murid22's empty Jobsheet 1 submission was deleted; a backup is in `skripsijs/backup_jawaban_murid22.json`.

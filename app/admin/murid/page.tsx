@@ -177,6 +177,18 @@ export default function AdminMuridPage() {
   }
 };
 
+  // Kembalikan password siswa ke password awal (nomor absen), misalnya bila siswa lupa password
+  const resetPassword = async (student: any) => {
+    if (!confirm(`Reset password ${student.nama} menjadi nomor absen (${student.nomor})?`)) return;
+    try {
+      await setDoc(doc(db, "murid", student.id), { password: String(student.nomor) }, { merge: true });
+      alert(`Password ${student.nama} sekarang: ${student.nomor}`);
+    } catch (err) {
+      console.error("Gagal reset password:", err);
+      alert("Gagal mereset password siswa.");
+    }
+  };
+
   const startEdit = (student: any) => {
     setEditId(student.id);
     setName(student.nama || "");
@@ -206,6 +218,16 @@ export default function AdminMuridPage() {
                 <p className="text-sm">Nomor: {item.nomor}</p>
               </div>
               <div className="flex flex-col gap-2 mt-2">
+                <Button
+                  size="sm"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    resetPassword(item);
+                  }}
+                  className="bg-background text-foreground hover:bg-warna3"
+                >
+                  Reset Password
+                </Button>
                 <Button
                   size="sm"
                   onClick={(e) => {
