@@ -38,9 +38,9 @@ export default function TheoryPage() {
       </Head>
 
       {/* Main Content */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
         {/* Sidebar */}
-        <aside className="w-72 bg-warna5 p-4 m-4 rounded-xl shadow-lg overflow-y-auto">
+        <aside className="w-auto md:w-72 shrink-0 max-h-72 md:max-h-none bg-warna5 p-4 m-4 rounded-xl shadow-lg overflow-y-auto">
           <h2 className="text-2xl font-bold mb-4">Daftar Topik</h2>
           {topics.length === 0 ? (
             <p className="text-sm text-muted-foreground">
@@ -115,7 +115,7 @@ export default function TheoryPage() {
         </aside>
 
         {/* Content */}
-        <main className="flex-1 bg-warna5 m-4 p-6 rounded-xl shadow-lg overflow-y-auto">
+        <main className="flex-1 min-w-0 bg-warna5 m-4 p-4 md:p-6 rounded-xl shadow-lg overflow-y-auto">
           {currentTopic ? (
             <>
               <h1 className="text-2xl font-bold text-warna1 mb-4">
@@ -129,7 +129,7 @@ export default function TheoryPage() {
                     alt={currentTopic.title}
                     width={350}
                     height={350}
-                    className="float-right mr-4 mb-2 rounded-lg shadow-md object-contain"
+                    className="mx-auto mb-4 w-full max-w-[350px] h-auto md:float-right md:ml-4 md:mr-4 md:mb-2 rounded-lg shadow-md object-contain"
                   />
                 </div>
               )}

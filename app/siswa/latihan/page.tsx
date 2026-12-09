@@ -202,9 +202,9 @@ const resetTimer = () => {
     }
   }
   return (
-    <div className="flex h-screen bg-warna3">
+    <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-warna3">
       {/* Sidebar */}
-      <aside className="w-72 bg-warna5 p-4 m-4 rounded-xl shadow overflow-y-auto">
+      <aside className="w-auto md:w-72 shrink-0 max-h-72 md:max-h-none bg-warna5 p-4 m-4 rounded-xl shadow overflow-y-auto">
         <h2 className="text-2xl font-bold mb-4">Daftar Latihan</h2>
         {latihanList.length === 0 ? (
           <p>Belum ada latihan. Silakan hubungi guru.</p>
@@ -283,7 +283,7 @@ const resetTimer = () => {
       </aside>
 
       {/* Content */}
-      <main className="flex-1 bg-warna5 m-4 p-6 rounded-xl shadow overflow-y-auto">
+      <main className="flex-1 min-w-0 bg-warna5 m-4 p-4 md:p-6 rounded-xl shadow overflow-y-auto">
         {currentLatihan ? (
           <>
             <div className="flex justify-between items-center mb-4">
@@ -294,7 +294,7 @@ const resetTimer = () => {
                 </Button>
               )}
             </div>
-            <div className="flex justify-between text-muted-foreground mb-1">
+            <div className="flex flex-wrap justify-between gap-2 text-muted-foreground mb-1">
               <p>{currentLatihan.desc}</p>
               <div className="text-lg font-mono p-2 rounded">
                 ⏱ Timer: {formatTime(timer)}

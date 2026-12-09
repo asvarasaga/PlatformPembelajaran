@@ -113,9 +113,9 @@ export default function AdminTugasPage() {
   const tugasAktif = tugasList.find((t) => t.id === editId);
 
   return (
-    <div className="flex h-screen bg-warna3">
+    <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-warna3">
       {/* Sidebar daftar tugas */}
-      <div className="w-72 bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
+      <div className="w-full md:w-72 shrink-0 max-h-72 md:max-h-none bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
         <h1 className="text-2xl font-bold mb-4">Daftar Tugas</h1>
         {tugasList.length === 0 && <p>Belum ada tugas. Silahkan tambah tugas baru!</p>}
         <ul className="space-y-3">
@@ -180,7 +180,7 @@ export default function AdminTugasPage() {
       </div>
 
       {/* Form kanan */}
-      <main className="flex-1 p-6 overflow-y-auto">
+      <main className="flex-1 min-w-0 p-4 md:p-6 overflow-y-auto">
         <div className="bg-warna5 p-6 rounded-xl shadow-lg w-full">
           <h1 className="text-2xl font-bold mb-4">
             {editId ? "Edit Tugas" : "Tambah Tugas Baru"}

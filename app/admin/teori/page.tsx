@@ -111,9 +111,9 @@ export default function AdminTeoriPage() {
   };
 
   return (
-    <div className="p-6 flex gap-6 bg-warna3 min-h-screen">
+    <div className="p-4 md:p-6 flex flex-col md:flex-row gap-6 bg-warna3 min-h-screen">
       {/* List */}
-      <div className="w-72 bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
+      <div className="w-full md:w-72 shrink-0 max-h-72 md:max-h-none bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
         <h1 className="text-2xl font-bold mb-4">Daftar Topik</h1>
           {topics.length === 0 && initialized && <p>Belum ada topik. Silahkan isi form Tambah topik!</p>}
         <ul className="space-y-3 ">
@@ -203,7 +203,7 @@ export default function AdminTeoriPage() {
       </div>
 
       {/* Form */}
-      <div className="flex-1 bg-warna5 p-6 rounded-xl shadow-lg overflow-y-auto ml-6">
+      <div className="flex-1 min-w-0 bg-warna5 p-4 md:p-6 rounded-xl shadow-lg overflow-y-auto">
         <h3 className="text-2xl font-bold pb-3">{editId !== null ? "Perbarui Topik" : "Tambah Topik"}</h3>
         <form onSubmit={addTopic} className="flex flex-col gap-3 mb-6">
           <input

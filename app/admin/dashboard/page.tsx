@@ -59,9 +59,9 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="flex h-screen bg-warna3">
+    <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-warna3">
       {/* Sidebar */}
-      <aside className="w-64 bg-warna2 p-4 flex flex-col justify-between shadow-lg">
+      <aside className="w-full md:w-64 shrink-0 bg-warna2 p-4 flex flex-col justify-between shadow-lg">
         <div>
           <h2 className="text-xl font-bold text-background mb-6">Dashboard</h2>
           <nav className="flex flex-col gap-3">
@@ -146,7 +146,7 @@ export default function DashboardPage() {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 p-8 overflow-y-auto">
+      <main className="flex-1 min-w-0 p-4 md:p-8 overflow-y-auto">
         <h1 className="text-3xl font-bold mb-6">Selamat Datang, {namaGuru}!</h1>
 
         {/* Cards Statistik */}

@@ -91,9 +91,9 @@ export default function JawabanSiswaPage() {
     <div className="p-6">
       <h1 className="text-2xl font-bold mb-4">Jawaban Siswa</h1>
 
-      <div className="flex gap-6">
+      <div className="flex flex-col md:flex-row gap-6">
         {/* Sidebar daftar tugas */}
-        <div className="w-64 bg-warna5 p-4 rounded-lg shadow">
+        <div className="w-full md:w-64 shrink-0 bg-warna5 p-4 rounded-lg shadow">
           <h2 className="font-bold mb-2">Daftar Tugas</h2>
           {tugasList.length === 0 && <a href="/admin/tugas" className="text-warna6">
           Belum ada tugas, silahkan isi di sini!</a>}
@@ -115,7 +115,7 @@ export default function JawabanSiswaPage() {
         </div>
 
         {/* Jawaban siswa */}
-        <div className="flex-1 bg-warna5 p-4 rounded-lg shadow">
+        <div className="flex-1 min-w-0 bg-warna5 p-4 rounded-lg shadow">
           {selected ? (
             <>
               <h2 className="text-xl font-bold mb-4">

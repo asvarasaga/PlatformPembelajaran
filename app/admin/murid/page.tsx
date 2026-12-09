@@ -184,9 +184,9 @@ export default function AdminMuridPage() {
   };
 
   return (
-    <div className="flex h-screen bg-warna3 p-6 gap-6">
+    <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-warna3 p-4 md:p-6 gap-6">
       {/* List */}
-      <div className="w-72 bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
+      <div className="w-full md:w-72 shrink-0 max-h-72 md:max-h-none bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
         <h1 className="text-2xl font-bold mb-4">Daftar Siswa</h1>
         <ul className="space-y-3">
           {students.map((item) => (
@@ -223,7 +223,7 @@ export default function AdminMuridPage() {
       </div>
 
       {/* Form */}
-      <div className="flex-1 bg-warna5 p-6 rounded-xl shadow-lg overflow-y-auto">
+      <div className="flex-1 min-w-0 bg-warna5 p-4 md:p-6 rounded-xl shadow-lg overflow-y-auto">
         <h2 className="text-2xl font-bold mb-4">
           {editId !== null ? "Edit Siswa" : "Tambah Siswa"}
         </h2>

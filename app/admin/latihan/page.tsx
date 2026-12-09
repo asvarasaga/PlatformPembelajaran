@@ -122,9 +122,9 @@ export default function AdminLatihanPage() {
   }
 
   return (
-    <div className="flex h-screen bg-warna3 p-6 gap-6">
+    <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-warna3 p-4 md:p-6 gap-6">
       {/* Sidebar kiri (List Latihan) */}
-      <div className="w-72 bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
+      <div className="w-full md:w-72 shrink-0 max-h-72 md:max-h-none bg-warna5 p-4 rounded-xl shadow-lg overflow-y-auto">
         <h1 className="text-2xl font-bold mb-4">Daftar Latihan</h1>
       <ul className="space-y-3 ">
         {latihanList.length === 0 ? (
@@ -230,7 +230,7 @@ export default function AdminLatihanPage() {
       </div>
 
       {/* Form kanan */}
-      <div className="flex-1 bg-warna5 p-6 rounded-xl shadow-lg overflow-y-auto">
+      <div className="flex-1 min-w-0 bg-warna5 p-4 md:p-6 rounded-xl shadow-lg overflow-y-auto">
         <h1 className="text-2xl font-bold mb-4">
           {editId !== null ? "Edit Latihan" : "Tambah Latihan Baru"}
         </h1>
