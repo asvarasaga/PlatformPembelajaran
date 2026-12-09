@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import MenuSamping from "@/components/menu-samping";
+import { BookOpen, Code, ClipboardList, Users, Inbox, BarChart3, GraduationCap, Settings, UserCog } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
@@ -59,95 +59,27 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-warna3">
-      {/* Sidebar */}
-      <aside className="w-full md:w-64 shrink-0 bg-warna2 p-4 flex flex-col justify-between shadow-lg">
-        <div>
-          <h2 className="text-xl font-bold text-background mb-6">Dashboard</h2>
-          <nav className="flex flex-col gap-3">
-            <Link
-              href="/admin/teori"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-              Kelola Teori
-            </Link>
-            <Link
-              href="/admin/latihan"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-              Kelola Praktik
-            </Link>
-            <Link
-              href="/admin/tugas"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-            
-              Kelola Tugas
-            </Link>
-            <Link
-              href="/admin/murid"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-            
-              Kelola Siswa
-            </Link>
-            
-            <Link
-              href="/admin/jawaban"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-              Pengumpulan Tugas
-            </Link>
-            
-
-            <Link
-              href="/admin/progress"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-            
-              Progress Latihan
-            </Link>
-
-            <Link
-              href="/siswa/dashboard"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-            
-              Ke dashboard siswa
-            </Link>
-            
-            <Link
-              href="/admin/pengaturan"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-            
-              Pengaturan
-            </Link>
-            
-            {isSuperAdmin && (
-              <Link
-                href="/admin/akun"
-                className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-              >
-                Kelola akun Guru
-              </Link>
-            )  
-            
-            }
-          </nav>
-        </div>
-
-        <Button
-          onClick={handleLogout}
-          className="bg-warna6 text-background px-3 py-2 mt-6 hover:bg-warna7"
-        >
-          Logout
-        </Button>
-      </aside>
+    <div className="flex min-h-screen md:h-screen bg-warna3">
+      <MenuSamping
+        onLogout={handleLogout}
+        items={[
+          { href: "/admin/teori", label: "Kelola Teori", icon: BookOpen },
+          { href: "/admin/latihan", label: "Kelola Praktik", icon: Code },
+          { href: "/admin/tugas", label: "Kelola Tugas", icon: ClipboardList },
+          { href: "/admin/murid", label: "Kelola Siswa", icon: Users },
+          { href: "/admin/jawaban", label: "Pengumpulan Tugas", icon: Inbox },
+          { href: "/admin/progress", label: "Progress Latihan", icon: BarChart3 },
+          { href: "/siswa/dashboard", label: "Ke dashboard siswa", icon: GraduationCap },
+          { href: "/admin/pengaturan", label: "Pengaturan", icon: Settings },
+          ...(isSuperAdmin
+            ? [{ href: "/admin/akun", label: "Kelola akun Guru", icon: UserCog }]
+            : []),
+        ]}
+      />
 
       {/* Main content */}
       <main className="flex-1 min-w-0 p-4 md:p-8 overflow-y-auto">
-        <h1 className="text-3xl font-bold mb-6">Selamat Datang, {namaGuru}!</h1>
+        <h1 className="text-2xl md:text-3xl font-bold mb-6 break-words">Selamat Datang, {namaGuru}!</h1>
 
         {/* Cards Statistik */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

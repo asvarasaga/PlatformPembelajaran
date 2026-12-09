@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import MenuSamping from "@/components/menu-samping";
+import { BookOpen, Code, ClipboardList, Settings } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/firebase";
 import { collection, getDocs } from "firebase/firestore";
@@ -48,53 +49,22 @@ export default function DashboardSiswaPage() {
   };
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-warna3">
-      {/* Sidebar */}
-      <aside className="w-full md:w-64 shrink-0 bg-warna2 p-4 flex flex-col justify-between shadow-lg">
-        <div>
-          <h2 className="text-xl font-bold text-background mb-6">Dashboard</h2>
-          <nav className="flex flex-col gap-3">
-            <Link
-              href="/siswa/teori"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-              Lihat Teori
-            </Link>
-            <Link
-              href="/siswa/latihan"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-              Latihan Praktik
-            </Link>
-            <Link
-              href="/siswa/tugas"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-              Lembar Tugas
-            </Link>
-            {!isGuru && (
-            <Link
-              href="/siswa/pengaturan"
-              className="bg-warna1 text-background px-3 py-2 rounded hover:bg-warna4"
-            >
-              Pengaturan
-            </Link>
-          )}
-
-          </nav>
-        </div>
-
-        <button
-          onClick={handleLogout}
-          className="bg-warna6 text-background px-3 py-2 mt-6 hover:bg-warna7 rounded"
-        >
-          Logout
-        </button>
-      </aside>
+    <div className="flex min-h-screen md:h-screen bg-warna3">
+      <MenuSamping
+        onLogout={handleLogout}
+        items={[
+          { href: "/siswa/teori", label: "Lihat Teori", icon: BookOpen },
+          { href: "/siswa/latihan", label: "Latihan Praktik", icon: Code },
+          { href: "/siswa/tugas", label: "Lembar Tugas", icon: ClipboardList },
+          ...(!isGuru
+            ? [{ href: "/siswa/pengaturan", label: "Pengaturan", icon: Settings }]
+            : []),
+        ]}
+      />
 
       {/* Main content */}
       <main className="flex-1 min-w-0 p-4 md:p-8 overflow-y-auto">
-        <h1 className="text-3xl font-bold mb-6">Selamat Datang, {namaSiswa}!</h1>
+        <h1 className="text-2xl md:text-3xl font-bold mb-6 break-words">Selamat Datang, {namaSiswa}!</h1>
 
         {/* Cards Statistik */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
